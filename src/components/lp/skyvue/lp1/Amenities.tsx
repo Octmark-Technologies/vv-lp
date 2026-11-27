@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { animate, onScroll } from "animejs";
-import { amenityCount, amenityExtras, amenityGroups } from "@/data/skyvue-landing";
+import { amenityExtras, amenityGroups } from "@/data/skyvue-landing";
 import { motionOn, pinnedScroll, seg, useAnime } from "./anim";
 import { openEnquiry } from "./EnquiryDrawer";
 import { useLpMaybe } from "./PageConfig";
 
 /**
- * Amenities · 40 amenities from the brochure master plan, in 4 groups.
+ * Amenities · the brochure master plan amenities, in 4 groups (listed by name; no count, per TG RERA guideline vii(d)).
  * Desktop: the section holds while you scroll; the groups take turns (tabs fill with the
  * scroll), each group's items light one by one, and its render changes beside them.
  * Phones: the groups stack; each group's items light as it passes through the screen.
@@ -31,20 +31,6 @@ export function Amenities() {
         li.style.setProperty("--in", seg(local, a, a + 0.25).toFixed(3));
       });
     };
-
-    // Count up the total as the section arrives.
-    const count = root.querySelector<HTMLElement>("[data-amen-count]");
-    if (count) {
-      const box = { v: 0 };
-      count.textContent = "0";
-      animate(box, {
-        v: amenityCount,
-        duration: 1400,
-        ease: "outExpo",
-        onUpdate: () => (count.textContent = String(Math.round(box.v))),
-        autoplay: onScroll({ target: root, enter: { target: "top", container: "bottom-=120" }, repeat: false }),
-      });
-    }
 
     if (innerWidth >= 1000) {
       const n = groups.length;
@@ -94,17 +80,14 @@ export function Amenities() {
             <div className="min-w-0">
               <p className="sv-eyebrow">Amenities · Exclusive to 570 families</p>
               <h2 id="amen-title" className="mt-3 text-[28px] leading-tight text-[var(--sv-heading)] sm:text-[40px]">
-                <span data-amen-count className="sv-tnum">
-                  {amenityCount}
-                </span>{" "}
-                amenities. One luxury community.
+                {/* TG RERA guideline vii(d): list the amenities, never a count ("40 amenities"). */}
+                Amenities for every age. One luxury community.
               </h2>
             </div>
             <div role="tablist" aria-label="Amenity groups" className="sv-amen-tabs">
               {amenityGroups.map((g, i) => (
                 <button key={g.id} type="button" role="tab" data-tab aria-selected={i === active} onClick={() => jumpTo(i)} className={i === active ? "is-on" : ""}>
                   {g.title}
-                  <span className="sv-tnum"> · {g.items.length}</span>
                 </button>
               ))}
             </div>

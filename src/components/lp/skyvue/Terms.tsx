@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 
-/** "Conditions apply" mark: an orange superscript * that jumps to the terms note in the footer (#terms). */
+/** Offer-details mark: an orange superscript * that jumps to the terms note in the footer (#terms). */
 export function Star() {
   return (
-    <a href="#terms" className="sv-star" aria-label="Conditions apply, see terms" title="Conditions apply">
+    <a href="#terms" className="sv-star" aria-label="See the offer details" title="See the offer details">
       *
     </a>
   );

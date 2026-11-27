@@ -50,7 +50,7 @@ export function SiteLive() {
               <OfferCountdown variant="hero" tone="dark" className="sv-cd-start mt-6" />
               <ul className="sv-live-proof" aria-label="Proof you can check">
                 <li>
-                  <strong className="sv-tnum">{skyvue.rera}</strong> TS RERA
+                  <strong className="sv-tnum">{skyvue.rera}</strong> TG RERA
                 </li>
               </ul>
             </div>

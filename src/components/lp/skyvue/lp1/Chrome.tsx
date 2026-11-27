@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ReraBox } from "../ReraBox";
 import { AnimatePresence, motion } from "motion/react";
 import { skyvue } from "@/data/skyvue-landing";
 import { Download, Phone, WhatsApp } from "@/components/Icons";
@@ -42,16 +43,8 @@ export function Header() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/lp/skyvue/brand/skyvue-logo.svg" alt="Vaishno SkyVue" className="h-9 w-auto" />
               </a>
-              <p className="hidden shrink-0 items-center gap-2.5 whitespace-nowrap text-[10.5px] uppercase tracking-[0.2em] text-[var(--sv-muted)] xl:flex">
-                A project by
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/lp/skyvue/brand/vaishno-ventures-logo.svg" alt="Vaishno Ventures" className="h-[22px] w-auto" />
-              </p>
               <div className="flex items-center gap-2 sm:gap-3">
-                <OfferCountdown variant="bar" className="max-sm:!hidden" />
-                <span className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.16em] text-[var(--sv-muted)] min-[1600px]:inline">
-                  TS RERA <strong className="text-[var(--sv-heading)]">{skyvue.rera}</strong>
-                </span>
+                <OfferCountdown variant="bar" className="max-[1439px]:!hidden" />
                 <button
                   type="button"
                   onClick={() => openEnquiry("header-brochure", "brochure")}
@@ -63,14 +56,16 @@ export function Header() {
                   href={`tel:${skyvue.phone}`}
                   aria-label={`Call ${skyvue.phoneLabel}`}
                   title={skyvue.phoneLabel}
-                  className="hidden h-10 w-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--sv-line)] text-sm font-semibold text-[var(--sv-heading)] md:inline-flex min-[1440px]:w-auto min-[1440px]:px-4"
+                  className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--sv-line)] text-[var(--sv-heading)] md:inline-flex"
                 >
-                  <Phone /> <span className="hidden min-[1440px]:inline">{skyvue.phoneLabel}</span>
+                  <Phone />
                 </a>
                 <button type="button" onClick={() => openEnquiry("header", "site_visit")} className="sv-btn sv-btn-primary shrink-0 whitespace-nowrap !min-h-10 !px-4 !text-[12px]">
                   <span className="hidden sm:inline">Book my site visit</span>
                   <span className="sm:hidden">Book a visit</span>
                 </button>
+                {/* TG RERA box: top right corner of the page (desktop); phones/tablets use the page box. */}
+                <ReraBox variant="head" />
               </div>
             </div>
           </div>
@@ -103,7 +98,7 @@ export function FactRail() {
             <span className="hidden sm:inline"> · {skyvue.sizeRange}</span>
           </li>
           <li className="hidden xl:list-item">{offer ? <strong className="text-[var(--sv-ink)]">{offer.rail}</strong> : withStar(skyvue.offer.short)}</li>
-          <li className="hidden text-[var(--sv-muted)] md:list-item xl:hidden">TS RERA {skyvue.rera}</li>
+          <li className="hidden text-[var(--sv-muted)] md:list-item xl:hidden">TG RERA {skyvue.rera}</li>
         </ul>
         <button type="button" onClick={() => openEnquiry("rail")} className="sv-btn sv-btn-primary hidden shrink-0 !min-h-9 !px-4 !text-[12px] md:inline-flex">
           {offer ? "Get my quote" : "Get my floor plans"}

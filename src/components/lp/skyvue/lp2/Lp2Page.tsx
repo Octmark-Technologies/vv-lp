@@ -1,4 +1,5 @@
 import { lpPaths } from "@/data/lp-paths";
+import { ReraBox } from "../ReraBox";
 import "../lp1/lp1.css";
 import { lp2, lp2Faqs } from "@/data/skyvue-lp2";
 import { Faq, Footer, Homes } from "../lp1/Sections";
@@ -27,6 +28,7 @@ export function Lp2Page() {
     <LpProvider value={lp2}>
       <div className="sv1 sv-night" data-lp={lp2.id} id="top">
         <Header />
+        <ReraBox variant="page" />
         <main>
           <PayHero />
           <PlanCalculator />

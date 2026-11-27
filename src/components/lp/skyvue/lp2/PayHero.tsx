@@ -53,7 +53,7 @@ export function PayHero() {
                   <Star />
                 </li>
                 <li>
-                  <strong>TS RERA</strong> {skyvue.rera}
+                  <strong>TG RERA</strong> {skyvue.rera}
                 </li>
               </ul>
             </div>

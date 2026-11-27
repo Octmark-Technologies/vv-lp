@@ -512,7 +512,7 @@ export function PaymentPlan() {
           <p className="text-[14px] leading-relaxed text-white/70">
             Exclusive 3 BHK homes from 2,010 to 2,890 sq ft. Your cost sheet shows the exact 5% booking amount for the home you choose. Offer on bookings till {skyvue.offer.validTill}.
             <a href="#terms" className="ml-1 underline underline-offset-2">
-              *Conditions apply
+              *Offer details
             </a>
           </p>
         </div>
@@ -660,9 +660,16 @@ export function Footer() {
           <img src="/lp/skyvue/brand/skyvue-logo-on-dark.svg" alt="Vaishno SkyVue" className="h-12 w-auto" />
         </div>
         <div className="space-y-3 text-xs leading-relaxed">
+          {/* TG RERA guideline vii(b), (c): promoter name, office address and contact; project location as in the approved plan. */}
           <p>
-            <strong className="text-white">Vaishno SkyVue</strong>, Tellapur, Hyderabad · TS RERA {skyvue.rera} · A project by Vaishno Ventures, 1st Floor, Splendor Towers, Plot No. 122 &amp; 123,
-            Doyens Lakeside Township, Serilingampally, Hyderabad, Telangana 500019.
+            <strong className="text-white">Vaishno SkyVue</strong>, Survey No. 188/AA, Kollur Village, Ramachandrapuram Mandal, Sangareddy District (Tellapur Municipality),
+            Telangana. TG RERA Registration No. {skyvue.rera} · Building Permission No. {skyvue.permit.no} ({skyvue.permit.authority}) · https://rera.telangana.gov.in
+          </p>
+          <p>
+            Promoter: Vaishno Ventures, 1st Floor, Splendor Towers, Plot No. 122 &amp; 123, Doyens Lakeside Township, Serilingampally, Hyderabad, Telangana 500019 · Phone{" "}
+            <a href={`tel:${skyvue.phone}`} className="underline underline-offset-2">
+              {skyvue.phoneLabel}
+            </a>
           </p>
           <p>
             Disclaimer: All images are for representation only. Specifications, amenities, plans and prices are indicative and subject to change as per approvals.

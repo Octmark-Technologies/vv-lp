@@ -130,7 +130,7 @@ export function Story3D() {
             <OfferCountdown variant="hero" tone="dark" className="sv-cd-start mt-6" />
             <ul className="sv-trust sv-trust-dark mt-6" aria-label="Why buyers trust SkyVue">
               <li>
-                <strong>TS RERA</strong> {skyvue.rera}
+                <strong>TG RERA</strong> {skyvue.rera}
               </li>
               <li>
                 <strong>₹7,149</strong> per sq ft until 31 Dec

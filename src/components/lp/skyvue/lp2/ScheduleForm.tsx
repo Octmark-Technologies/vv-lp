@@ -219,7 +219,7 @@ export function ScheduleForm({ formId, tone = "light" }: { formId: string; tone?
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[11px] opacity-60">No cost, no obligation, no spam. TS RERA {skyvue.rera}</p>
+      <p className="mt-4 text-[11px] opacity-60">No cost, no obligation, no spam. TG RERA {skyvue.rera}</p>
     </div>
   );
 }

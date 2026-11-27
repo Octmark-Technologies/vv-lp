@@ -11,7 +11,7 @@ export const lp4 = {
   defaultVersion: "family" as Version,
   hero: {
     family: {
-      eyebrow: "TS RERA P01100010545 · By Vaishno Ventures",
+      eyebrow: "TG RERA P01100010545 · By Vaishno Ventures",
       title: "Don't trust a brochure. Check us.",
       sub: "Delivered homes in Bangalore you can visit. The SkyVue site filmed every month. Every approval shared before you pay.",
     },

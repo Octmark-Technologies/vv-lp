@@ -93,7 +93,7 @@ function TopBar({ page }: { page: LandingPage }) {
           <Image src="/lp/skyvue/skyvue-logo.png" alt="Vaishno SkyVue" fill sizes="110px" className="object-contain object-left" priority />
         </a>
         <p className="hidden text-[11px] uppercase tracking-[0.2em] text-sv-navy/60 md:block">
-          TS RERA <strong className="font-semibold text-sv-navy">{skyvue.rera}</strong>
+          TG RERA <strong className="font-semibold text-sv-navy">{skyvue.rera}</strong>
         </p>
         <div className="flex items-center gap-2 sm:gap-3">
           <OfferCountdown variant="bar" />
@@ -134,7 +134,7 @@ function Hero({ page }: { page: LandingPage }) {
             ))}
           </ul>
           <OfferCountdown variant="hero" tone="dark" className="sv-cd-start mt-7" />
-          <p className="mt-6 text-[11px] text-white/50">TS RERA {skyvue.rera}</p>
+          <p className="mt-6 text-[11px] text-white/50">TG RERA {skyvue.rera}</p>
         </div>
         <div id={HERO_FORM} className="scroll-mt-28">
           <LeadForm pageId={page.id} pageSlug={page.slug} formId={`${page.id}-hero`} title={page.formTitle} cta={page.ctaLabel} />
@@ -504,7 +504,7 @@ function Footer() {
         </div>
         <div className="space-y-3 text-xs leading-relaxed">
           <p>
-            <strong className="text-white">Vaishno SkyVue</strong>, Tellapur, Hyderabad · TS RERA {skyvue.rera} · A project by{" "}
+            <strong className="text-white">Vaishno SkyVue</strong>, Tellapur, Hyderabad · TG RERA {skyvue.rera} · A project by{" "}
             {company.name}, {company.address.line1}, {company.address.line2}, {company.address.city}.
           </p>
           <p id="terms" className="scroll-mt-24">{skyvue.offer.terms}</p>

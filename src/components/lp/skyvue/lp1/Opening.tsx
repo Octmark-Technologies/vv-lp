@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useRef } from "react";
+import { ReraBox } from "../ReraBox";
 import { createTimeline, stagger } from "animejs";
 import { HeroCopy, HeroText } from "../HeroCopy";
 import { skyvue, trackRecord } from "@/data/skyvue-landing";
@@ -103,6 +104,9 @@ export function Opening() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/lp/skyvue/brand/vaishno-ventures-logo.svg" alt="" className="h-[22px] w-auto" />
           </p>
+          <div className="mt-5 flex justify-center">
+            <ReraBox variant="intro" />
+          </div>
           <div className="mt-7">
             <OfferCountdown variant="hero" tone="light" />
           </div>
@@ -137,7 +141,7 @@ export function Opening() {
             </div>
             <ul data-open-end className="sv-trust mt-6" aria-label="Why buyers trust SkyVue">
               <li>
-                <strong>TS RERA</strong> {skyvue.rera}
+                <strong>TG RERA</strong> {skyvue.rera}
               </li>
               <li>
                 <strong>{trackRecord.projects}</strong> projects

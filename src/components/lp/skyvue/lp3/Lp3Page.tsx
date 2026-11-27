@@ -1,4 +1,5 @@
 import { lpPaths } from "@/data/lp-paths";
+import { ReraBox } from "../ReraBox";
 import "../lp1/lp1.css";
 import "./lp3.css";
 import { faqs } from "@/data/skyvue-landing";
@@ -20,6 +21,7 @@ export function Lp3Page() {
     <LpProvider value={lp3}>
       <div className="sv1 sv-lp3" data-lp={lp3.id} id="top">
         <Header />
+        <ReraBox variant="page" />
         <main>
           <Altitude />
           <ViewScene />

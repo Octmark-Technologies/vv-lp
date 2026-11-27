@@ -148,7 +148,7 @@ export function Progress({ tone = "light", onCta, ctaHref }: { tone?: "light" | 
               <dd className="sv-tnum">{months.length} months</dd>
             </div>
             <div>
-              <dt>TS RERA</dt>
+              <dt>TG RERA</dt>
               <dd className="sv-tnum">{skyvue.rera}</dd>
             </div>
           </dl>

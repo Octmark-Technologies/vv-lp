@@ -16,7 +16,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-M52NSH9S";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Vaishno SkyVue, Tellapur | Exclusive 3 BHK Luxury Homes", template: "%s | Vaishno SkyVue" },
-  description: "Vaishno SkyVue in Tellapur: 570 exclusive 3 BHK luxury homes by Vaishno Ventures. TS RERA P01100010545.",
+  description: "Vaishno SkyVue in Tellapur: 570 exclusive 3 BHK luxury homes by Vaishno Ventures. TG RERA P01100010545.",
   openGraph: { type: "website", siteName: "Vaishno SkyVue", locale: "en_IN", url: siteUrl },
   twitter: { card: "summary_large_image" },
 };

@@ -41,6 +41,11 @@ export const skyvue = {
   developer: "Vaishno Ventures",
   location: "Tellapur, West Hyderabad",
   rera: "P01100010545",
+  /**
+   * Building permit (Tellapur Municipality, on HMDA technical approval), dated 13/01/2026.
+   * File No. 002745/HMDA/00804/SWBP/SKP2/2025. Shown in the TG RERA box (ReraBox).
+   */
+  permit: { no: "1443/HMDA/SWBP/2026", authority: "HMDA / Tellapur Municipality", short: "HMDA" },
   reraUrl: "https://rerait.telangana.gov.in/SearchList/Search",
   /** The only price shown on the pages. No per-sq-ft or per-plan prices anywhere. */
   priceFrom: "₹1.6 Cr",
@@ -55,7 +60,7 @@ export const skyvue = {
     validTill: "31 December 2026",
     /** The note every * on the pages points to (footer, id="terms"). */
     terms:
-      "*Conditions apply. Offer on bookings till 31 December 2026. The 5% booking amount, the payment schedule, the no-cost EMI terms (no-cost EMI on bookings till 31 December 2026) and the structure-completion milestone for the block your home is in are given in your cost sheet and agreement. GST, parking and other charges are extra.",
+      "*Offer on bookings till 31 December 2026. The 5% booking amount, the payment schedule, the no-cost EMI terms (no-cost EMI on bookings till 31 December 2026) and the structure-completion milestone for the block your home is in are given in your cost sheet and agreement. GST, parking and other charges are extra.",
   },
   phone: "+919696965566",
   phoneLabel: "+91 96969 65566",
@@ -160,7 +165,7 @@ export const careInsideTheGate = [
  * "Shared on request" until it is filled in here.
  */
 export const approvals: { label: string; value: string | null; note?: string }[] = [
-  { label: "TS RERA registration", value: "P01100010545", note: "Check it on the Telangana RERA website" },
+  { label: "TG RERA registration", value: "P01100010545", note: "Check it on the Telangana RERA website" },
   { label: "HMDA building permission", value: null }, // TODO(client): HMDA permit number
   { label: "Lake & water-body clearance", value: null }, // TODO(client): status / NOC reference
   { label: "Construction finance partner", value: null }, // TODO(client): bank / NBFC name
@@ -215,7 +220,7 @@ export const faqs = [
   { q: "What is the RERA number?", a: "SkyVue is registered with Telangana RERA under P01100010545. You can check it on the Telangana RERA website before you call us." },
   { q: "What homes are available?", a: "Only exclusive 3 BHK homes, and every one has a study or multipurpose room. Sizes range from 2,010 to 2,890 sq ft, with east- and west-facing options and extended balconies on select floors." },
   { q: "What is the price?", a: "Homes start from ₹1.6 Cr. Share your number and we will send the cost sheet for the home you choose. Taxes, parking and other charges are listed in it." },
-  { q: "How does the payment plan work?", a: "Pay 5% to book, then pay nothing more until the structure of your block is complete. No-cost EMI is available on bookings till 31 December 2026. This plan applies to bookings made until 31 December 2026. Conditions apply." },
+  { q: "How does the payment plan work?", a: "Pay 5% to book, then pay nothing more until the structure of your block is complete. No-cost EMI is available on bookings till 31 December 2026. This plan applies to bookings made until 31 December 2026." },
   { q: "When is possession?", a: "Possession is planned for 31 March 2030. The countdown at the top of this page runs to that date." },
   { q: "How many homes are there in the community?", a: "570 homes in 2 towers of 36 storeys, on 3.76 acres with 75% open space." },
   { q: "Where do cars go?", a: "Cars stay on 6 parking levels. The ground and the podium are kept for people: gardens, a Miyawaki forest, play areas and a jogging track." },

@@ -301,7 +301,7 @@ export function LeadForm({
         {state === "sending" ? "Sending…" : cta}
       </button>
       <p className={`mt-3 text-center text-[11px] ${dark ? "text-white/50" : "text-[#004670]/50"}`}>
-        No cost, no obligation, no spam. TS RERA {skyvue.rera}
+        No cost, no obligation, no spam. TG RERA {skyvue.rera}
       </p>
     </form>
   );

@@ -10,7 +10,7 @@ const tiles = [lp2.images.amenities.gardens, lp2.images.amenities.care, lp2.imag
 
 /**
  * LP2 · "Life at SkyVue" in one short block: 4 renders (never LP1's) and one line of the rest,
- * in place of the full 40-amenity section, so the page stays short. The full list is in the brochure.
+ * in place of the full amenity section, so the page stays short. The full list is in the brochure.
  */
 export function Lp2Life() {
   const ref = useRef<HTMLElement>(null);
@@ -25,11 +25,11 @@ export function Lp2Life() {
             <span className="mt-3 block">Everything your family needs, inside the gate.</span>
             </h2>
             <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-[var(--sv-muted)]" data-reveal>
-              Experience premium gated community living in Tellapur with 40 amenities, including a Miyawaki forest, rooftop pool, badminton court, pickleball court and landscaped green spaces at Vaishno SkyVue. Discover a lifestyle designed for your family.
+              Experience premium gated community living in Tellapur, with amenities including a Miyawaki forest, rooftop pool, badminton court, pickleball court and landscaped green spaces at Vaishno SkyVue. Discover a lifestyle designed for your family.
             </p>
           </div>
           <button type="button" onClick={() => openEnquiry("life-brochure", "brochure")} className="sv-btn sv-btn-ghost text-[var(--sv-heading)]" data-reveal>
-            See all 40 in the brochure
+            See the full list in the brochure
           </button>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" data-reveal>

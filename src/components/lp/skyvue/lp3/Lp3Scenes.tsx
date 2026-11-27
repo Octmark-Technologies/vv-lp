@@ -79,7 +79,7 @@ export function Altitude() {
             <OfferCountdown variant="hero" tone="light" className="sv-cd-start mt-7" />
             <ul className="sv-trust mt-6" aria-label="Why buyers trust SkyVue">
               <li>
-                <strong>TS RERA</strong> {skyvue.rera}
+                <strong>TG RERA</strong> {skyvue.rera}
               </li>
               <li>
                 <strong>{trackRecord.projects}</strong> projects

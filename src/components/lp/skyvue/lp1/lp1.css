@@ -2029,3 +2029,163 @@ html:not(.motion) .sv-beat {
     font-size: 12px;
   }
 }
+
+/* ───────── TG RERA box (ReraBox.tsx) ─────────
+   Transparent outlined lockup (thin border, no fill), two rows: permission no. / RERA no. + website.
+   13px: never smaller than the contact details and address on the page (footer 12px, phone bar 13px). */
+.sv-rera-box {
+  pointer-events: auto;
+  max-width: 100%;
+  color: var(--sv-heading, #004670);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 500 13px/1.3 var(--font-sans);
+  text-align: left;
+}
+.sv-rera-box p {
+  margin: 0;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.sv-rera-box p + p {
+  border-top: 1px solid currentColor;
+}
+.sv-rera-box strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sv-rera-box span {
+  opacity: 0.8;
+}
+.sv-rera-box a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sv1 .sv-head .sv-rera-box,
+.sv-rera-inline .sv-rera-box,
+.sv-rera-intro .sv-rera-box {
+  color: #004670;
+}
+/* head: inside the header, far right, desktop only */
+.sv-rera-head {
+  display: none;
+  flex-shrink: 0;
+}
+@media (min-width: 1024px) {
+  .sv-rera-head {
+    display: block;
+  }
+}
+/* page: top right under the header (phones/tablets), scrolls away; a light glass so it reads on photos */
+.sv-rera-page {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 64px + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.sv-rera-page .sv-rera-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+.sv-rera-page .sv-rera-box {
+  color: #004670;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 1024px) {
+  .sv-rera-page {
+    display: none;
+  }
+}
+/* 570 Homes: the opening shows the box under the SkyVue logo, so the page box is not needed there. */
+html.motion [data-lp="lp1"] > .sv-rera-page {
+  display: none;
+}
+.sv-rera-intro .sv-rera-box {
+  pointer-events: none;
+}
+@media (max-width: 399px) {
+  .sv-rera-box {
+    font-size: 12.5px;
+  }
+  .sv-rera-box p {
+    white-space: normal;
+  }
+}
+/* Heroes whose copy starts at the top get room for the box. */
+:root {
+  --sv-rera-h: 0px;
+}
+.sv1:has(> .sv-rera-page) {
+  --sv-rera-h: 56px;
+}
+@media (min-width: 1024px) {
+  .sv1:has(> .sv-rera-page) {
+    --sv-rera-h: 0px;
+  }
+}
+/* Room for the RERA box where hero copy sits at the top right / top of the screen. */
+@media (max-width: 899px) {
+  .sv1:has(> .sv-rera-page) .sv-open-copy {
+    padding-top: calc(var(--sv-head, 64px) + 24px + var(--sv-rera-h));
+  }
+}
+@media (max-width: 999px) {
+  .sv1:has(> .sv-rera-page) .sv-alt-grid {
+    padding-top: calc(var(--sv-head, 64px) + 20px + var(--sv-rera-h));
+  }
+}
+/* LP4: the "Site footage" badge moves to the top left so it never sits under the RERA box. */
+.sv1:has(> .sv-rera-page) .sv-live-badge {
+  right: auto;
+  left: clamp(14px, 4vw, 40px);
+}
+@media (max-width: 639px) {
+  .sv1:has(> .sv-rera-page) .sv-live-badge {
+    top: calc(var(--sv-head, 64px) + 14px + var(--sv-rera-h));
+  }
+}
+
+.sv-rera-inline {
+  margin-left: auto;
+}
+/* Very narrow phones: the website drops to its own line, no stray separator. */
+@media (max-width: 399px) {
+  .sv-rera-box .sv-rera-sep {
+    display: none;
+  }
+  .sv-rera-box a {
+    display: block;
+  }
+}
+
+/* 570 Homes opening: the RERA box under the logo adds ~60px, so lift the lockup and tighten the
+   intro so the possession countdown stays above the bottom bar on every desktop height. */
+.sv-open .sv-stage:has(.sv-rera-intro) {
+  --pc: 32%;
+}
+@media (max-height: 820px) {
+  .sv-open .sv-stage:has(.sv-rera-intro) {
+    --pc: 27%;
+    --pw: clamp(44px, min(7vw, 7.5svh), 92px);
+  }
+}
+@media (max-height: 700px) {
+  .sv-open .sv-stage:has(.sv-rera-intro) {
+    --pc: 24%;
+    --pw: clamp(40px, min(7vw, 7svh), 92px);
+  }
+}
+.sv-open-intro .sv-rera-intro {
+  margin-top: 0;
+}
+.sv-open-intro > .mt-5.flex {
+  margin-top: 12px;
+}
+.sv-open-intro > .mt-7 {
+  margin-top: 14px;
+}

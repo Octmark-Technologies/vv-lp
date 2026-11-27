@@ -24,7 +24,7 @@ export function Lp2Enquire() {
           </p>
           <p className="mt-6 text-[14px] text-[var(--sv-muted)]" data-reveal>
             ₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.
-            <Star /> TS RERA {skyvue.rera}.
+            <Star /> TG RERA {skyvue.rera}.
           </p>
         </div>
         <div data-reveal>

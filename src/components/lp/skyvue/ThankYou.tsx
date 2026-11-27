@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ReraBox } from "./ReraBox";
 import { skyvue } from "@/data/skyvue-landing";
 import { lpPaths } from "@/data/lp-paths";
 import { Check, Download, Phone, WhatsApp } from "@/components/Icons";
@@ -53,13 +54,12 @@ export function ThankYou() {
 
   return (
     <div className="sv1 sv-sky flex min-h-svh flex-col">
-      <header className="sv-wrap flex items-center justify-between py-5">
+      <header className="sv-wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
         <a href={backPath} aria-label="Back to Vaishno SkyVue">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/lp/skyvue/brand/skyvue-logo.svg" alt="Vaishno SkyVue" className="h-10 w-auto" />
         </a>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/lp/skyvue/brand/vaishno-ventures-logo.svg" alt="Vaishno Ventures" className="hidden h-6 w-auto sm:block" />
+        <ReraBox variant="inline" />
       </header>
 
       <main className="sv-wrap flex-1 pb-16 pt-6 sm:pt-12">
@@ -103,7 +103,7 @@ export function ThankYou() {
             ))}
           </ol>
 
-          <p className="mt-8 border-t border-[var(--sv-line)] pt-6 text-[12px] text-[var(--sv-muted)]">TS RERA {skyvue.rera} · Starting from {skyvue.priceFrom}</p>
+          <p className="mt-8 border-t border-[var(--sv-line)] pt-6 text-[12px] text-[var(--sv-muted)]">TG RERA {skyvue.rera} · Starting from {skyvue.priceFrom}</p>
         </div>
       </main>
 

@@ -22,48 +22,48 @@ const rate = "No-cost EMI till 31 Dec";
  */
 const hero = {
   buyer: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Your flat. Your payment plan.",
     sub: "Explore premium 3 BHK flats in Tellapur at Vaishno SkyVue, ranging from 2,010 to 2,890 sq. ft., starting at ₹7,399/sq. ft., with flexible payment plans and no-cost EMI on eligible bookings until 31 December 2026.*",
   },
   deadline: {
-    eyebrow: "TS RERA P01100010545 · No-cost EMI till 31 Dec",
+    eyebrow: "TG RERA P01100010545 · No-cost EMI till 31 Dec",
     title: "Pay your way. Till the structure's done.*",
     sub: "3 BHK, 2,010 to 2,890 sq ft, near Tellapur. Bring your payment plan to the site and leave with a written quote.",
     size: "₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.*",
   },
   buyers: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Same flat. Two buyers. Two payment plans. That's Pay Your Way.",
     sub: "Tell us how you'd like to pay. We'll quote for your plan, in writing.",
     size: "3 BHK only. 2,010 to 2,890 sq ft.",
   },
   upgrade: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "You choose the amounts. You choose the dates.*",
     sub: "Pay Your Way at SkyVue: flexible payments until the structure is complete, written into your agreement.",
     size: "3 BHK only. 2,010 to 2,890 sq ft.",
   },
   nri: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "NRIs: plan your SkyVue payments once, from wherever you are.",
     sub: "One payment plan, one written quote, one registered agreement. Talk to us on WhatsApp in your time zone.",
     size: "3 BHK only. 2,010 to 2,890 sq ft.",
   },
   plan: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Pay on your dates, not slab dates.",
     sub: "Own funds, home loan or both. Tell us your amounts and dates; we build your quote around them.",
     size: "3 BHK only. 2,010 to 2,890 sq ft.",
   },
   family: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Bring your dates. We'll bring the plan.",
     sub: "Salary, bonus, FD, flat sale: Pay Your Way builds your SkyVue payments around them.",
     size: "Every home starts at 2,010 sq ft. Up to 2,890.",
   },
   parents: {
-    eyebrow: `TS RERA P01100010545 · ${rate}`,
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Your parents paid the builder's way. You can Pay Your Way.",
     sub: "3 BHK at SkyVue, near Tellapur. ₹7,399 per sq ft, no-cost EMI till 31 Dec.*",
     size: "A room for everyone. Every home from 2,010 sq ft.",
@@ -132,12 +132,12 @@ export const lp2 = {
     plansWhen: "₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.*",
     plansCta: "Get my Pay Your Way quote",
     terms:
-      "*Flexible payment schedule until the structure is complete, as set out in your written quote and registered sale agreement. The base price is ₹7,399 per sq ft. No-cost EMI applies to bookings made until 31 December 2026; conditions apply. Your rate and payment schedule are given in a written quote and in your registered sale agreement. The booking token is up to 10% of the price. GST, parking and other charges are extra.",
+      "*Flexible payment schedule until the structure is complete, as set out in your written quote and registered sale agreement. The base price is ₹7,399 per sq ft. No-cost EMI applies to bookings made until 31 December 2026. Your rate and payment schedule are given in a written quote and in your registered sale agreement. The booking token is up to 10% of the price. GST, parking and other charges are extra.",
   },
   seo: {
     title: "3 BHK Flats for Sale in Tellapur | Vaishno SkyVue | ₹7,399 per sq ft",
     description:
-      "Pay Your Way at Vaishno SkyVue: tell us how and when you'd like to pay, and get a written quote. 3 BHK homes, 2,010 to 2,890 sq ft, near Tellapur. ₹7,399 per sq ft, no-cost EMI on bookings till 31 Dec 2026. TS RERA P01100010545.",
+      "Pay Your Way at Vaishno SkyVue: tell us how and when you'd like to pay, and get a written quote. 3 BHK homes, 2,010 to 2,890 sq ft, near Tellapur. ₹7,399 per sq ft, no-cost EMI on bookings till 31 Dec 2026. TG RERA P01100010545.",
   },
 };
 
@@ -152,7 +152,7 @@ export const howItWorks = [
 export const valueStack = [
   { k: "What you get", v: "An exclusive 3 BHK", d: "2,010 to 2,890 sq ft, 10'4\" floor to floor, extended balconies. 2 towers, 36 floors, 3.76 acres." },
   { k: "What you decide", v: "Your payment schedule", d: "Not three plans to pick from. You propose how much and when; the quote follows your plan." },
-  { k: "Why you can trust it", v: "TS RERA P01100010545", d: "Your rate and schedule are written into a registered sale agreement." },
+  { k: "Why you can trust it", v: "TG RERA P01100010545", d: "Your rate and schedule are written into a registered sale agreement." },
   { k: "The one price", v: "₹7,399 per sq ft*", d: "No-cost EMI on bookings till 31 Dec 2026." },
 ] as const;
 
@@ -172,7 +172,7 @@ export const lp2Faqs = [
   },
   {
     q: "What is the no-cost EMI offer?",
-    a: "Bookings made until 31 December 2026 can use no-cost EMI. Conditions apply; your written quote shows the details.",
+    a: "Bookings made until 31 December 2026 can use no-cost EMI. Your written quote shows the details.",
   },
   {
     q: "Can I pay faster or slower than construction?",
