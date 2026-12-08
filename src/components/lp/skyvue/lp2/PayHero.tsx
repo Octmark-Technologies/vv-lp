@@ -36,6 +36,9 @@ export function PayHero() {
         <div className="sv-payhero-copy">
           <div className="sv-wrap">
             <div className="sv-payhero-inner">
+              {/* "Your Home, Your Payment Plan" badge (client artwork); it replaces the small eyebrow line. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/lp/skyvue/brand/your-home-your-payment-plan.svg" alt="Your home, your payment plan" className="sv-ppbadge sv-ppbadge-hero" width={826} height={477} fetchPriority="high" />
               <Suspense fallback={<HeroText copy={v} tone="dark" kicker={lp2.h1} />}>
                 <HeroCopy copies={lp2.hero} fallback={lp2.defaultVersion} tone="dark" kicker={lp2.h1} />
               </Suspense>

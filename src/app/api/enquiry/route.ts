@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
+import { pushToSellDo } from "@/lib/selldo";
 
 /**
- * Lead capture endpoint.
- * TODO: forward to the CRM (set CRM_WEBHOOK_URL in .env.local) — e.g. Zoho CRM,
- * a Make/Zapier webhook or Google Sheets.
+ * Lead capture endpoint for every website form (enquiry drawer, site visit, Pay Your Way quote,
+ * brochure, floor-plan unlock, "Before you go" pop-up).
+ * Each lead goes to two places at once:
+ *  - CRM_WEBHOOK_URL: the Google Sheet webhook
+ *  - Sell.do (SELLDO_API_KEY), see src/lib/selldo.ts
+ * The visitor gets "ok" when at least one of them took the lead, so a lead is never lost to one outage.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -37,16 +41,18 @@ export async function POST(req: Request) {
   const lead = { ...fields, name, phone, receivedAt: new Date().toISOString() };
 
   const hook = process.env.CRM_WEBHOOK_URL;
-  if (hook) {
-    const res = await fetch(hook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-    }).catch(() => null);
-    if (!res?.ok) return NextResponse.json({ ok: false }, { status: 502 });
-  } else {
-    console.log("[enquiry]", lead);
-  }
+  const toSheet = hook
+    ? fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) })
+        .then((r) => r.ok)
+        .catch(() => false)
+    : Promise.resolve(null);
+  const [sheet, selldo] = await Promise.all([toSheet, pushToSellDo(lead)]);
+  if (sheet === null && !process.env.SELLDO_API_KEY) console.log("[enquiry]", lead);
+  if (sheet === false) console.error("[enquiry] Google Sheet webhook failed");
+
+  // Fail only when every configured destination failed.
+  const configured = [sheet !== null, Boolean(process.env.SELLDO_API_KEY)].filter(Boolean).length;
+  if (configured > 0 && !sheet && !selldo) return NextResponse.json({ ok: false }, { status: 502 });
 
   return NextResponse.json({ ok: true });
 }

@@ -9,6 +9,7 @@ import { useLpMaybe } from "./lp1/PageConfig";
 
 const TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "gbraid", "wbraid"] as const;
 const FIRST_TOUCH = "sv_first_touch";
+const LEAD_HISTORY = "sv_lead_history";
 export const UNLOCK_KEY = "sv_unlocked";
 export const UNLOCK_EVENT = "sv:unlocked";
 
@@ -57,7 +58,14 @@ export async function sendLead(f: {
   try {
     homeSize = sessionStorage.getItem("sv_size");
   } catch {}
+  // Repeat submissions from this browser (flagged in the CRM note as "REPEAT SUBMISSION").
+  let hist = { n: 0, last: "" };
+  try {
+    hist = { ...hist, ...JSON.parse(localStorage.getItem(LEAD_HISTORY) ?? "{}") };
+  } catch {}
   const lead = {
+    repeat_count: hist.n,
+    last_submitted_at: hist.last || null,
     name: f.name,
     phone: f.phone,
     budget: f.budget,
@@ -88,6 +96,7 @@ export async function sendLead(f: {
   }
   try {
     localStorage.setItem(UNLOCK_KEY, "1");
+    localStorage.setItem(LEAD_HISTORY, JSON.stringify({ n: hist.n + 1, last: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }) }));
   } catch {}
   window.dispatchEvent(new Event(UNLOCK_EVENT));
   (window.dataLayer = window.dataLayer || []).push({

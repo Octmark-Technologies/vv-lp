@@ -2189,3 +2189,34 @@ html.motion [data-lp="lp1"] > .sv-rera-page {
 .sv-open-intro > .mt-7 {
   margin-top: 14px;
 }
+
+/* LP2 · "Your Home, Your Payment Plan" badge (public/lp/skyvue/brand/your-home-your-payment-plan.svg). */
+.sv-ppbadge {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+.sv-ppbadge-hero {
+  width: clamp(200px, 24vw, 330px);
+  margin: 0 0 6px -6px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+/* the badge takes the place of the small eyebrow line under it */
+.sv-ppbadge-hero + p {
+  display: none;
+}
+.sv-ppbadge-card {
+  width: clamp(170px, 46%, 240px);
+}
+@media (max-width: 639px) {
+  .sv-ppbadge-hero {
+    width: min(58vw, 230px);
+    margin-bottom: 2px;
+  }
+}
+/* short phones: keep the hero copy clear of the picture */
+@media (max-width: 767px) and (max-height: 780px) {
+  .sv-ppbadge-hero {
+    width: min(46vw, 180px);
+  }
+}

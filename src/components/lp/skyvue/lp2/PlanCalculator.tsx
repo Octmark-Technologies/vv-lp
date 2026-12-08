@@ -106,7 +106,9 @@ export function PlanCalculator() {
               <dd className="sv-tnum mt-1 text-[12px] text-[var(--sv-muted)]">on bookings made in 2026<Star /></dd>
             </div>
           </dl>
-          <ol className="mt-5 grid gap-1.5 text-[14px] text-[var(--sv-ink)]" aria-label="How Pay Your Way works">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lp/skyvue/brand/your-home-your-payment-plan.svg" alt="Your home, your payment plan" className="sv-ppbadge sv-ppbadge-card mt-6" width={826} height={477} loading="lazy" />
+          <ol className="mt-3 grid gap-1.5 text-[14px] text-[var(--sv-ink)]" aria-label="How Pay Your Way works">
             {howItWorks.map((h, i) => (
               <li key={h.t}>
                 <span className="sv-tnum font-semibold">{i + 1}.</span> {h.t}
