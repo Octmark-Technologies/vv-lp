@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { ReraBox } from "../ReraBox";
 import { createTimeline, stagger } from "animejs";
 import { HeroCopy, HeroText } from "../HeroCopy";
@@ -23,8 +23,48 @@ const PILLAR_W = 54.2;
  * the gap; then the page's hook and the key facts settle in. Scroll-synced with anime.js.
  * Without motion the section renders its final frame: towers, hook, facts, CTAs.
  */
+/**
+ * Section 1 stop (14 Dec 2026). The opening is a pinned scroll; one flick from the "Pillar of Trust"
+ * intro used to fly past the finished hero into section 2. Now a scroll that starts above the hero's
+ * resting point is held there: the page lands on the finished section 1 and waits ~0.7 s for the
+ * next, separate scroll. Scrolling back up re-arms it. Works for wheel, trackpad, touch and keys.
+ */
+function useHeroStop(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !document.documentElement.classList.contains("motion")) return;
+    let armed = scrollY < 8;
+    let holdUntil = 0;
+    const rest = () => root.offsetTop + root.offsetHeight - innerHeight;
+    const onScroll = () => {
+      const r = rest();
+      if (scrollY < r - 24) armed = true;
+      if (armed && scrollY > r + 2) {
+        armed = false;
+        holdUntil = performance.now() + 700;
+        scrollTo({ top: r, behavior: "instant" as ScrollBehavior });
+      } else if (performance.now() < holdUntil && scrollY > r + 2) {
+        scrollTo({ top: r, behavior: "instant" as ScrollBehavior });
+      }
+    };
+    // While held, swallow the rest of the gesture (trackpad/touch momentum).
+    const block = (e: Event) => {
+      if (performance.now() < holdUntil && e.cancelable) e.preventDefault();
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("wheel", block, { passive: false });
+    addEventListener("touchmove", block, { passive: false });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("wheel", block);
+      removeEventListener("touchmove", block);
+    };
+  }, [ref]);
+}
+
 export function Opening() {
   const ref = useRef<HTMLElement>(null);
+  useHeroStop(ref);
   const lp = useLp();
 
   useAnime(ref, (root) => {
@@ -115,6 +155,8 @@ export function Opening() {
         <div className="sv-wrap">
           <div className="sv-open-copy">
             <div data-open-end>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/lp/skyvue/brand/your-home-your-payment-plan.svg" alt="Your home, your payment plan" className="sv-ppbadge sv-ppbadge-top" width={826} height={477} fetchPriority="high" />
               <Suspense fallback={<HeroText copy={v} tone="light" />}>
                 <HeroCopy copies={lp.hero} fallback={lp.defaultVersion} tone="light" />
               </Suspense>

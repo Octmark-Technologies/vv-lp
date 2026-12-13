@@ -2251,3 +2251,28 @@ html.motion [data-lp="lp1"] > .sv-rera-page {
 html:not(.motion) .sv-amen-group:not(.is-on) {
   display: none;
 }
+
+/* "Your Home, Your Payment Plan" badge above the hero copy on LP1, LP3, LP4 (keeps the eyebrow). */
+.sv-ppbadge-top {
+  display: block;
+  width: clamp(150px, 15vw, 230px);
+  height: auto;
+  margin-bottom: 14px;
+}
+@media (max-width: 639px) {
+  .sv-ppbadge-top {
+    width: min(42vw, 168px);
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 639px) and (max-height: 700px) {
+  .sv-ppbadge-top {
+    width: 104px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .sv-open-copy h1 + p {
+    display: none; /* the size line below still carries the key facts */
+  }
+}

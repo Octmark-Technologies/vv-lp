@@ -30,6 +30,8 @@ export function Altitude() {
       </picture>
       <div className="sv-wrap sv-alt2-wrap">
         <div className="sv-alt2-copy">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lp/skyvue/brand/your-home-your-payment-plan.svg" alt="Your home, your payment plan" className="sv-ppbadge sv-ppbadge-top" width={826} height={477} fetchPriority="high" />
           <Suspense fallback={<HeroText copy={v} tone="light" />}>
             <HeroCopy copies={lp3.hero} fallback={lp3.defaultVersion} tone="light" />
           </Suspense>

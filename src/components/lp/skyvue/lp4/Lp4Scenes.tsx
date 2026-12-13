@@ -36,6 +36,8 @@ export function SiteLive() {
         <div className="sv-live-copy">
           <div className="sv-wrap">
             <div className="sv-live-inner">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/lp/skyvue/brand/your-home-your-payment-plan.svg" alt="Your home, your payment plan" className="sv-ppbadge sv-ppbadge-top" width={826} height={477} fetchPriority="high" />
               <Suspense fallback={<HeroText copy={v} tone="dark" />}>
                 <HeroCopy copies={lp4.hero} fallback={lp4.defaultVersion} tone="dark" />
               </Suspense>
