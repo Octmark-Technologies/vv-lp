@@ -1,0 +1,108 @@
+/* Call / WhatsApp confirmation (ContactGuard.tsx). Bottom sheet on phones, centred card on desktop. */
+.sv-cg {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(10, 22, 36, 0.55);
+  animation: sv-cg-fade 0.18s ease-out;
+}
+.sv-cg-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  color: #272726;
+  font-family: var(--sv-body, inherit);
+  animation: sv-cg-up 0.22s ease-out;
+}
+@media (min-width: 640px) {
+  .sv-cg {
+    align-items: center;
+  }
+  .sv-cg-card {
+    border-radius: 20px;
+    padding: 24px;
+  }
+}
+.sv-cg-t {
+  font: 700 18px/1.25 var(--sv-label, inherit);
+  color: #004670;
+}
+.sv-cg-s {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(39, 39, 38, 0.78);
+}
+.sv-cg-opts {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.sv-cg-opts button {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(20, 45, 71, 0.18);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: #142d47;
+  cursor: pointer;
+}
+.sv-cg-opts button.is-on {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.1);
+}
+.sv-cg-btns {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+.sv-cg-btns button {
+  min-height: 48px;
+  border-radius: 999px;
+  font: 700 13px/1 var(--sv-label, inherit);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sv-cg-no {
+  border: 1.5px solid rgba(20, 45, 71, 0.25);
+  color: #142d47;
+}
+.sv-cg-yes {
+  background: #e55e24;
+  color: #1a1a19;
+}
+.sv-cg-yes.is-wa {
+  background: #25d366;
+  color: #0b2b16;
+}
+.sv-cg button:focus-visible {
+  outline: 2px solid #ea7723;
+  outline-offset: 2px;
+}
+@keyframes sv-cg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sv-cg-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-cg,
+  .sv-cg-card {
+    animation: none;
+  }
+}

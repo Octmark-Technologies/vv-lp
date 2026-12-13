@@ -55,12 +55,12 @@ export const skyvue = {
   possession: "31 March 2030",
   possessionAt: "2030-03-31T23:59:59+05:30",
   offer: {
-    text: "Pay 5%, then nothing more until your block's structure is complete.* No-cost EMI on bookings till 31 Dec 2026.*",
+    text: "Pay 5%, then nothing more until your block's structure is complete.*",
     short: "Pay 5%, then nothing more till your block's structure is complete*",
     validTill: "31 December 2026",
     /** The note every * on the pages points to (footer, id="terms"). */
     terms:
-      "*Offer on bookings till 31 December 2026. The 5% booking amount, the payment schedule, the no-cost EMI terms (no-cost EMI on bookings till 31 December 2026) and the structure-completion milestone for the block your home is in are given in your cost sheet and agreement. GST, parking and other charges are extra.",
+      "*Offer on bookings till 31 December 2026. The 5% booking amount, the payment schedule and the structure-completion milestone for the block your home is in are given in your cost sheet and agreement. GST, parking and other charges are extra.",
   },
   phone: "+919696965566",
   phoneLabel: "+91 96969 65566",
@@ -220,7 +220,7 @@ export const faqs = [
   { q: "What is the RERA number?", a: "SkyVue is registered with Telangana RERA under P01100010545. You can check it on the Telangana RERA website before you call us." },
   { q: "What homes are available?", a: "Only exclusive 3 BHK homes, and every one has a study or multipurpose room. Sizes range from 2,010 to 2,890 sq ft, with east- and west-facing options and extended balconies on select floors." },
   { q: "What is the price?", a: "Homes start from ₹1.6 Cr. Share your number and we will send the cost sheet for the home you choose. Taxes, parking and other charges are listed in it." },
-  { q: "How does the payment plan work?", a: "Pay 5% to book, then pay nothing more until the structure of your block is complete. No-cost EMI is available on bookings till 31 December 2026. This plan applies to bookings made until 31 December 2026." },
+  { q: "How does the payment plan work?", a: "Pay 5% to book, then pay nothing more until the structure of your block is complete. This plan applies to bookings made until 31 December 2026." },
   { q: "When is possession?", a: "Possession is planned for 31 March 2030. The countdown at the top of this page runs to that date." },
   { q: "How many homes are there in the community?", a: "570 homes in 2 towers of 36 storeys, on 3.76 acres with 75% open space." },
   { q: "Where do cars go?", a: "Cars stay on 6 parking levels. The ground and the podium are kept for people: gardens, a Miyawaki forest, play areas and a jogging track." },
@@ -319,7 +319,7 @@ export const landingPages: LandingPage[] = [
     id: "lp2",
     slug: "skyvue-pay-5-percent",
     name: "LP2 · Pay 5% (Payment plan)",
-    angle: "Payment plan — pay 5%, hands-free until tower structure, no-cost EMI",
+    angle: "Payment plan — pay 5%, hands-free until tower structure",
     traffic: "Meta M1 Payment plan, creative C3 / I2, retargeting R3, Google ad copy on price",
     defaultVersion: "buyer",
     heroImage: r("balcony-sunset.jpg"),
@@ -328,17 +328,17 @@ export const landingPages: LandingPage[] = [
       buyer: {
         eyebrow: "Offer on bookings till 31 Dec 2026",
         title: "Pay 5%. Then stay hands-free until your tower's structure is complete.",
-        sub: "No-cost EMI on bookings till 31 Dec 2026. 3 BHK homes in Tellapur starting from ₹1.6 Cr, 2,010 to 2,890 sq ft.",
+        sub: "3 BHK homes in Tellapur starting from ₹1.6 Cr, 2,010 to 2,890 sq ft.",
       },
       family: {
         eyebrow: "Offer on bookings till 31 Dec 2026",
         title: "Move up to a 3 BHK with a study. Start with 5%.",
-        sub: "Pay 5% to book, then stay hands-free until your tower's structure is complete. No-cost EMI on bookings till 31 Dec 2026.",
+        sub: "Pay 5% to book, then stay hands-free until your tower's structure is complete.",
       },
       parents: {
         eyebrow: "RERA P01100010545 · Starting from ₹1.6 Cr",
         title: "Book with 5%. Check every detail before you do.",
-        sub: "Pay 5%, then stay hands-free until your tower's structure is complete. No-cost EMI on bookings till 31 Dec 2026. Check our RERA number before you call us.",
+        sub: "Pay 5%, then stay hands-free until your tower's structure is complete. Check our RERA number before you call us.",
       },
     },
     angleBlock: {
@@ -348,8 +348,7 @@ export const landingPages: LandingPage[] = [
       points: [
         { title: "1 · Pay 5% to book", text: "Choose your home and book it with 5% of the agreement value." },
         { title: "2 · Stay hands-free", text: "No further payment is asked until the structure of your tower is complete." },
-        { title: "3 · No-cost EMI", text: "On bookings till 31 Dec 2026. Our team shares the exact schedule in your cost sheet." },
-        { title: "4 · Check the progress", text: "Track construction against the RERA schedule before every payment." },
+        { title: "3 · Check the progress", text: "Track construction against the RERA schedule before every payment." },
       ],
       img: r("tower-single.jpg"),
       imgAlt: "SkyVue tower",
@@ -360,7 +359,7 @@ export const landingPages: LandingPage[] = [
     seo: {
       title: "Vaishno SkyVue Tellapur | Pay 5% & Stay Hands-Free | 3 BHK",
       description:
-        "Pay 5%, then stay hands-free until your tower's structure is complete. No-cost EMI on bookings till 31 Dec 2026. 3 BHK in Tellapur starting from ₹1.6 Cr. RERA P01100010545.",
+        "Pay 5%, then stay hands-free until your tower's structure is complete. 3 BHK in Tellapur starting from ₹1.6 Cr. RERA P01100010545.",
       index: false,
     },
   },

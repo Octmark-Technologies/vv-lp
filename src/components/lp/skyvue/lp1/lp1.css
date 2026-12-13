@@ -599,8 +599,27 @@ html[data-bridge="true"] .sv-build [data-build-frame] > img {
       position: relative;
       height: auto;
     }
+    /* Short scroll: tabs stay, one group shows at a time (13 Dec 2026). */
     .sv-amen-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: -16px;
+      padding-inline: 16px;
+    }
+    .sv-amen-tabs button {
+      flex: none;
+      min-height: 44px;
+    }
+    .sv-amen-group:not(.is-on) {
       display: none;
+    }
+    .sv-amen-groups {
+      margin-top: 16px;
+    }
+    .sv-amen-fig > span {
+      aspect-ratio: 16 / 9;
     }
   }
   @media (min-width: 1000px) {
@@ -1280,6 +1299,13 @@ html.motion .sv-story-note {
 .sv-plan-frame {
   aspect-ratio: 1600 / 2344;
   width: 100%;
+}
+/* Phones/tablets: the plan is capped at ~62% of the screen height (was a full-width portrait, ~1.3 screens). */
+@media (max-width: 1023px) {
+  .sv-plan-frame {
+    width: min(100%, calc(62svh * 0.6826));
+    margin-inline: auto;
+  }
 }
 @media (min-width: 1024px) {
   .sv-plan-frame {
@@ -2219,4 +2245,9 @@ html.motion [data-lp="lp1"] > .sv-rera-page {
   .sv-ppbadge-hero {
     width: min(46vw, 180px);
   }
+}
+
+/* Still pages / reduced motion: amenities switch one group in place on every screen size. */
+html:not(.motion) .sv-amen-group:not(.is-on) {
+  display: none;
 }

@@ -23,7 +23,7 @@ export function Lp2Enquire() {
             Planning to buy a 3 BHK flat in Tellapur? Explore the available apartment sizes, review the floor plans and request a personalised price quote at Vaishno SkyVue. Book a site visit to experience the homes, amenities and lifestyle firsthand.
           </p>
           <p className="mt-6 text-[14px] text-[var(--sv-muted)]" data-reveal>
-            ₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.
+            ₹7,399 per sq ft.
             <Star /> TG RERA {skyvue.rera}.
           </p>
         </div>

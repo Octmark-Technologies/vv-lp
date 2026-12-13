@@ -9,6 +9,7 @@ import { LpProvider } from "../lp1/PageConfig";
 import { PayHero } from "./PayHero";
 import { PayFilm } from "./PayFilm";
 import { Lp2Life } from "./Lp2Life";
+import { Lp2Proof } from "./Lp2Proof";
 import { PlanCalculator } from "./PlanCalculator";
 import { Lp2Enquire } from "./Lp2Enquire";
 import { OfferNudge } from "./OfferNudge";
@@ -20,7 +21,7 @@ import { ScrollReveal } from "./ScrollReveal";
  * Own design (27 Oct 2026), deliberately unlike LP1: "night" theme (.sv-night), its own renders
  * and a short film hero cut from the SkyVue brand film.
  * Order (short page, 20 Nov 2026): film hero (PayHero, one shot from the brand film) → how it
- * works + your price → homes & plans → life at SkyVue (4 renders) → 3-step form → FAQ →
+ * works + your price → homes & plans → proof (site progress | delivered, one switch) → life at SkyVue (4 renders) → 3-step form → FAQ →
  * footer (#terms). Plus the once-per-session nudge.
  */
 export function Lp2Page() {
@@ -33,6 +34,7 @@ export function Lp2Page() {
           <PayHero />
           <PlanCalculator />
           <Homes />
+          <Lp2Proof />
           <Lp2Life />
           <PayFilm />
           <Lp2Enquire />

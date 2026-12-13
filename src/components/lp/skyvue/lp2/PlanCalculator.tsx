@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion } from "motion/react";
 import { units } from "@/data/skyvue-landing";
 import { howItWorks, lp2, PRICE } from "@/data/skyvue-lp2";
@@ -9,17 +9,6 @@ import { revealOnEnter, useAnime } from "../lp1/anim";
 import { openEnquiry } from "../lp1/EnquiryDrawer";
 import { useHomeSize } from "./useHomeSize";
 import { Star } from "../Terms";
-
-function useDaysLeft(iso: string) {
-  const [days, setDays] = useState<number | null>(null);
-  useEffect(() => {
-    const calc = () => setDays(Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000)));
-    calc();
-    const t = setInterval(calc, 60_000);
-    return () => clearInterval(t);
-  }, [iso]);
-  return days;
-}
 
 /** ₹ in crore (≥ 1 Cr) or lakh, as Indian buyers read prices. */
 function inr(n: number) {
@@ -29,13 +18,12 @@ function inr(n: number) {
 /**
  * LP2 · "Your price, by size" (Pay Your Way). Pick a home size; see the base price at the one
  * public price, ₹7,399 per sq ft. Base price only (GST and other charges extra); no negotiated rate
- * is ever shown. The only dated part of the offer is no-cost EMI on bookings till 31 Dec 2026.
- * The size travels with the lead (sv_size). The deadline is real: days left until 31 Dec 2026.
+ * is ever shown. No dated offer (no-cost EMI line removed 13 Dec 2026).
+ * The size travels with the lead (sv_size).
  */
 export function PlanCalculator() {
   const ref = useRef<HTMLElement>(null);
   const [size, pick] = useHomeSize();
-  const days = useDaysLeft(lp2.offerEnds);
   useAnime(ref, revealOnEnter);
 
   const choose = (n: number) => {
@@ -54,18 +42,6 @@ export function PlanCalculator() {
           </h2>
           <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-[var(--sv-muted)]" data-reveal>
             Explore 7 exclusive 3 BHK apartment sizes at Vaishno SkyVue, Tellapur, starting at ₹7,399/sq. ft. Get a personalised price quote with flexible payment options tailored to your schedule.
-          </p>
-          <p className="sv-offer mt-6 inline-flex items-center gap-3 rounded-full bg-white/80 px-4 py-2 text-[14px]" data-reveal>
-            <span className="sv-offer-dot" aria-hidden="true" />
-            {days === null ? (
-              <span>No-cost EMI on bookings till 31 December 2026</span>
-            ) : days > 0 ? (
-              <span>
-                No-cost EMI for <strong className="sv-tnum text-[var(--sv-orange)]">{days} more days</strong>, till 31 Dec 2026
-              </span>
-            ) : (
-              <span>₹7,399 per sq ft. Ask us about current offers</span>
-            )}
           </p>
           <figure className="sv-calc-view mt-8" data-reveal>
             <span className="relative block aspect-[16/9] overflow-hidden rounded-2xl">
@@ -101,9 +77,9 @@ export function PlanCalculator() {
               <dd className="sv-tnum mt-1 text-[12px] text-[var(--sv-muted)]">at ₹7,399 per sq ft</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-[var(--sv-muted)]">No-cost EMI</dt>
-              <dd className="sv-display mt-1 text-[32px] font-light leading-none text-[var(--sv-ink)] sm:text-[40px]">Till 31 Dec</dd>
-              <dd className="sv-tnum mt-1 text-[12px] text-[var(--sv-muted)]">on bookings made in 2026<Star /></dd>
+              <dt className="text-[13px] text-[var(--sv-muted)]">Payment plan</dt>
+              <dd className="sv-display mt-1 text-[32px] font-light leading-none text-[var(--sv-ink)] sm:text-[40px]">Your way</dd>
+              <dd className="mt-1 text-[12px] text-[var(--sv-muted)]">until the structure is complete<Star /></dd>
             </div>
           </dl>
           {/* eslint-disable-next-line @next/next/no-img-element */}

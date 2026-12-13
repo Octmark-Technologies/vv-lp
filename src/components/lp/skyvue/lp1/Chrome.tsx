@@ -9,6 +9,7 @@ import { openEnquiry } from "./EnquiryDrawer";
 import { withStar } from "../Terms";
 import { OfferCountdown } from "../Countdown";
 import { useLpMaybe } from "./PageConfig";
+import { ContactGuard } from "../ContactGuard";
 
 const wa = `https://wa.me/${skyvue.whatsapp}?text=${encodeURIComponent("Hi, I'd like the SkyVue floor plans and cost sheet.")}`;
 
@@ -85,7 +86,7 @@ export function FactRail() {
           <li>
             {offer ? (
               <>
-                <strong className="text-[var(--sv-ink)]">{offer.price}</strong> {offer.priceNote}
+                <strong className="text-[var(--sv-ink)]">{offer.price}</strong>{offer.priceNote ? ` ${offer.priceNote}` : null}
               </>
             ) : (
               <>
@@ -98,7 +99,7 @@ export function FactRail() {
             <span className="hidden sm:inline"> · {skyvue.sizeRange}</span>
           </li>
           <li className="hidden xl:list-item">{offer ? <strong className="text-[var(--sv-ink)]">{offer.rail}</strong> : withStar(skyvue.offer.short)}</li>
-          <li className="hidden text-[var(--sv-muted)] md:list-item xl:hidden">TG RERA {skyvue.rera}</li>
+          <li className="hidden text-[var(--sv-muted)] lg:list-item xl:hidden">TG RERA {skyvue.rera}</li>
         </ul>
         <button type="button" onClick={() => openEnquiry("rail")} className="sv-btn sv-btn-primary hidden shrink-0 !min-h-9 !px-4 !text-[12px] md:inline-flex">
           {offer ? "Get my quote" : "Get my floor plans"}
@@ -141,8 +142,12 @@ export function ProgressPillar() {
 
 export function DesktopWhatsApp() {
   return (
-    <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-[76px] right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg md:grid">
-      <WhatsApp />
-    </a>
+    <>
+      <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-[76px] right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg md:grid">
+        <WhatsApp />
+      </a>
+      {/* Every LP mounts DesktopWhatsApp, so the call / WhatsApp confirmation rides along here. */}
+      <ContactGuard />
+    </>
   );
 }

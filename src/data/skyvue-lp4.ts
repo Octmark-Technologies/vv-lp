@@ -30,7 +30,7 @@ export const lp4 = {
   formTitle: "Get your proof pack: approvals, track record & cost sheet",
   formCta: "Send me the proof pack",
   intent: "site_visit" as const,
-  images: { visit: "/lp/skyvue/fr/entrance.webp" },
+  images: { visit: "/lp/skyvue/gen/gate-night-2400.webp" },
   seo: {
     title: "Vaishno SkyVue Tellapur | Check the Builder Before You Book | RERA P01100010545",
     description:

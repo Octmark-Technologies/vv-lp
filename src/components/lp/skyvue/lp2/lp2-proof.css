@@ -1,0 +1,465 @@
+/* LP2 · Proof in one screen (Lp2Proof.tsx): site progress | delivered, behind one switch. */
+.sv-p2 {
+  --p2-orange: #e55e24;
+  --p2-line: rgba(255, 255, 255, 0.14);
+  --p2-card: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, #0f2438 0%, #142d47 100%);
+  color: #fff;
+  padding-block: clamp(44px, 6vw, 80px);
+}
+.sv-p2-title {
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.1;
+  color: #fff;
+  max-width: 22ch;
+}
+
+/* Switch: two equal halves on phones, compact pills on wider screens */
+.sv-p2-tabs {
+  margin-top: clamp(18px, 2.4vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--p2-line);
+  width: 100%;
+  max-width: 460px;
+}
+.sv-p2-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font: 600 12.5px/1.15 var(--sv-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-align: center;
+}
+.sv-p2-tabs button.is-on {
+  background: var(--p2-orange);
+  color: #1a1a19;
+}
+.sv-p2-tabs button:focus-visible,
+.sv-p2-months button:focus-visible,
+.sv-p2-films button:focus-visible,
+.sv-p2-thumbs button:focus-visible,
+.sv-p2-play:focus-visible,
+.sv-p2-wa:focus-visible {
+  outline: 2px solid #ea7723;
+  outline-offset: 2px;
+}
+.sv-p2-live {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  animation: sv-p2-pulse 2s infinite;
+}
+@keyframes sv-p2-pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(61, 220, 132, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-p2-live {
+    animation: none;
+  }
+}
+
+.sv-p2-panel {
+  margin-top: clamp(16px, 2vw, 24px);
+}
+.sv-p2-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .sv-p2-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+.sv-p2-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Player */
+.sv-p2-player {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1b2c;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.sv-p2-player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-p2-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  background: radial-gradient(ellipse at center, rgba(15, 36, 56, 0.1), rgba(15, 36, 56, 0.45));
+}
+.sv-p2-play-dot {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7vw, 76px);
+  height: clamp(56px, 7vw, 76px);
+  border-radius: 50%;
+  background: var(--p2-orange);
+  color: #1a1a19;
+  box-shadow: 0 0 0 10px rgba(229, 94, 36, 0.25);
+  transition: transform 0.25s ease;
+}
+.sv-p2-play:hover .sv-p2-play-dot {
+  transform: scale(1.08);
+}
+.sv-p2-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 14px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(0deg, rgba(11, 27, 44, 0.85), rgba(11, 27, 44, 0));
+  pointer-events: none;
+}
+.sv-p2-chip {
+  flex: none;
+  font: 700 10px/1 var(--sv-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--p2-orange);
+  color: #1a1a19;
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+
+/* Month picker: 4 equal chips, a timeline that fits every width */
+.sv-p2-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.sv-p2-months button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--p2-line);
+  background: var(--p2-card);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.sv-p2-months button.is-on {
+  border-color: var(--p2-orange);
+  background: rgba(229, 94, 36, 0.16);
+}
+.sv-p2-m {
+  font: 700 14px/1 var(--sv-label);
+}
+.sv-p2-s {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.sv-p2-months button.is-on .sv-p2-s {
+  color: #ffb08c;
+}
+.sv-p2-line {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  min-height: 3em;
+}
+.sv-p2-line strong {
+  color: #fff;
+}
+.sv-p2-k {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 600 11px/1.2 var(--sv-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.sv-p2-k span {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* Site photos: 5 small squares in one row */
+.sv-p2-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: -6px;
+}
+.sv-p2-thumbs button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  border: 1px solid var(--p2-line);
+  padding: 0;
+  background: #0b1b2c;
+}
+.sv-p2-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.sv-p2-thumbs button:hover img {
+  transform: scale(1.06);
+}
+
+/* Film picker under the delivered player */
+.sv-p2-films {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sv-p2-films button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--p2-line);
+  font: 600 12px/1 var(--sv-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+.sv-p2-films button.is-on {
+  border-color: var(--p2-orange);
+  color: #fff;
+  background: rgba(229, 94, 36, 0.16);
+}
+
+/* Track record */
+.sv-p2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.sv-p2-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 10px 9px;
+  border-radius: 12px;
+  border: 1px solid var(--p2-line);
+  background: var(--p2-card);
+}
+.sv-p2-stats dd {
+  font: 700 clamp(22px, 2.4vw, 28px)/1 var(--sv-display);
+  color: #ffb08c;
+}
+.sv-p2-stats dt {
+  font-size: 11px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.66);
+}
+.sv-p2-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: -6px;
+}
+.sv-p2-projects li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 3px solid #3ddc84;
+  background: var(--p2-card);
+  min-width: 0;
+}
+.sv-p2-pn {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.sv-p2-pm {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sv-p2-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.55);
+}
+.sv-p2-swipe {
+  display: none;
+}
+
+/* CTAs */
+.sv-p2-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 2px;
+}
+.sv-p2-wa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #25d366;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Phones: everything stays inside about one screen */
+@media (max-width: 639px) {
+  .sv-p2-tabs {
+    max-width: none;
+  }
+  .sv-p2-tabs button {
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    padding: 0 8px;
+  }
+  .sv-p2-player {
+    border-radius: 14px;
+  }
+  .sv-p2-line {
+    font-size: 13.5px;
+    min-height: 0;
+  }
+  .sv-p2-side {
+    gap: 12px;
+  }
+  /* Delivered list: a two-row swipe strip instead of a 5-row list */
+  .sv-p2-swipe {
+    display: inline;
+  }
+  .sv-p2-projects {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 46%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  .sv-p2-projects::-webkit-scrollbar {
+    display: none;
+  }
+  .sv-p2-projects li {
+    scroll-snap-align: start;
+  }
+  .sv-p2-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .sv-p2-ctas .sv-btn {
+    width: 100%;
+  }
+  .sv-p2-wa {
+    justify-content: center;
+  }
+}
+@media (max-width: 379px) {
+  .sv-p2-stats dt {
+    font-size: 10px;
+  }
+  .sv-p2-thumbs {
+    gap: 4px;
+  }
+}
+
+/* Tablets and up: delivered list in 3 columns (9 projects → 3 rows), so both tabs are about the same height */
+@media (min-width: 640px) {
+  .sv-p2-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sv-p2-pm {
+    white-space: normal;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+}
+
+/* Phones: film picker as two equal halves on one line; project details wrap instead of cutting off */
+.sv-p2-pm {
+  white-space: normal;
+}
+@media (max-width: 639px) {
+  .sv-p2-films {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sv-p2-films button {
+    padding: 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+}
+@media (max-width: 379px) {
+  .sv-p2-s {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+}

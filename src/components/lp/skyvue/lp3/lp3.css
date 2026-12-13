@@ -296,3 +296,167 @@ html:not(.motion) .sv-view-beat {
   color: var(--sv-orange);
   font-weight: 700;
 }
+
+/* ───── 1 · Altitude hero, redesigned 14 Dec 2026: one still image, no pinned scroll ───── */
+.sv-alt2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sv-paper, #f6f4f2);
+}
+.sv-alt2-bg img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.sv-alt2-wrap {
+  position: relative;
+  padding-top: calc(var(--sv-head, 64px) + var(--sv-rera-h, 0px) + 24px);
+  padding-bottom: 28px;
+}
+.sv-alt2-climb {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sv-alt2-climb li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(20, 45, 71, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--sv-ink, #272726);
+  min-width: 0;
+}
+.sv-alt2-climb strong {
+  display: block;
+  font-weight: 700;
+  color: var(--sv-heading, #004670);
+}
+.sv-alt2-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sv-orange, #e55e24);
+  color: #1a1a19;
+  font-weight: 700;
+  font-size: 12px;
+}
+.sv-alt2-v {
+  color: var(--sv-orange, #e55e24);
+  font-weight: 700;
+}
+.sv-alt2-note {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--sv-muted, rgba(39, 39, 38, 0.72));
+}
+
+/* Phones and tablets: copy first, then the tall dusk render as a framed card */
+@media (max-width: 999px) {
+  .sv-alt2 {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  /* The whole tall render is shown (no crop): the card keeps the image's own 9:16 shape and is
+     sized by screen height, so it never runs taller than ~78% of the screen. */
+  .sv-alt2-bg {
+    display: block;
+    width: min(calc(100% - 32px), calc(78svh * 1530 / 2720));
+    margin: 0 auto 24px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  .sv-alt2-bg img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1530 / 2720;
+    object-fit: contain;
+  }
+  .sv-alt2-climb {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sv-alt2-climb li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .sv-alt2-climb {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: full-bleed render, light wash on the left for the copy, one screen tall */
+@media (min-width: 1000px) {
+  .sv-alt2 {
+    min-height: min(100svh, 980px);
+    display: flex;
+    align-items: stretch;
+  }
+  /* The render sits on the right 2/3 and fades into the page on its left edge, so the towers
+     never sit behind the copy (any width, any height). */
+  .sv-alt2-bg {
+    position: absolute;
+    inset: 0 0 0 40%;
+    z-index: -2;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+  }
+  .sv-alt2-bg img {
+    height: 100%;
+    object-position: 50% 30%;
+    animation: sv-alt2-settle 9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sv-alt2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 18% 50%, rgba(179, 207, 226, 0.35), rgba(246, 244, 242, 0) 60%),
+      linear-gradient(0deg, rgba(246, 244, 242, 0.5) 0%, rgba(246, 244, 242, 0) 18%);
+  }
+  .sv-alt2-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--sv-head, 64px) + var(--sv-rera-h, 0px) + clamp(16px, 4svh, 48px));
+    padding-bottom: clamp(20px, 3svh, 36px);
+  }
+  .sv-alt2-copy {
+    max-width: 560px;
+  }
+  .sv-alt2-climb {
+    max-width: 640px;
+    margin-top: clamp(20px, 3.5svh, 36px);
+  }
+}
+@keyframes sv-alt2-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-alt2-bg img {
+    animation: none;
+  }
+}
+

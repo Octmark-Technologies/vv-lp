@@ -63,7 +63,11 @@ export function Amenities() {
   const jumpTo = (i: number) => {
     const root = ref.current;
     if (!root) return;
-    if (!motionOn() || innerWidth < 1000) {
+    if (innerWidth < 1000 || !motionOn()) {
+      setActive(i); // phones/tablets and still pages: one group at a time, switched in place (short scroll)
+      return;
+    }
+    if (!motionOn()) {
       root.querySelectorAll<HTMLElement>("[data-group]")[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }

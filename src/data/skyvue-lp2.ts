@@ -2,17 +2,17 @@
  * LP2 · "Pay Your Way" (replaces the withdrawn Pay 5% offer, 20 Nov 2026).
  * Source: "Skyvue — Pay Your Way Offer" doc (main tab + Landing page tab).
  *
- * The offer: one public price, ₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026 (the
- * only dated part; corrected 21 Nov 2026, the earlier ₹7,149-till-31-Dec line was wrong).
+ * The offer: one public price, ₹7,399 per sq ft. No dated offer: the no-cost EMI line was removed
+ * from every page on 13 Dec 2026.
  * The buyer proposes how and when to pay; sales quotes a price for that schedule in writing.
- * Rules (doc): show only ₹7,399 per sq ft and the no-cost EMI date; never a negotiated rate, a percentage
+ * Rules (doc): show only ₹7,399 per sq ft; never a negotiated rate, a percentage
  * off or "lowest price"; RERA in the hero and footer; no investment-return language; no Pay 5%.
  * Every "*" links to the terms note (lp2.offer.terms).
  */
 import { faqs, type HeroCopy, type Version } from "./skyvue-landing";
 
 export const PRICE = 7399;
-const rate = "No-cost EMI till 31 Dec";
+const rate = "₹7,399 per sq ft";
 
 /**
  * Hero versions on ?v= (doc "Top 5 page versions" + default LP01). Headlines ≤ 12 words.
@@ -24,13 +24,13 @@ const hero = {
   buyer: {
     eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Your flat. Your payment plan.",
-    sub: "Explore premium 3 BHK flats in Tellapur at Vaishno SkyVue, ranging from 2,010 to 2,890 sq. ft., starting at ₹7,399/sq. ft., with flexible payment plans and no-cost EMI on eligible bookings until 31 December 2026.*",
+    sub: "Explore premium 3 BHK flats in Tellapur at Vaishno SkyVue, ranging from 2,010 to 2,890 sq. ft., starting at ₹7,399/sq. ft., with flexible payment plans.*",
   },
   deadline: {
-    eyebrow: "TG RERA P01100010545 · No-cost EMI till 31 Dec",
+    eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Pay your way. Till the structure's done.*",
     sub: "3 BHK, 2,010 to 2,890 sq ft, near Tellapur. Bring your payment plan to the site and leave with a written quote.",
-    size: "₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.*",
+    size: "₹7,399 per sq ft.*",
   },
   buyers: {
     eyebrow: `TG RERA P01100010545 · ${rate}`,
@@ -65,7 +65,7 @@ const hero = {
   parents: {
     eyebrow: `TG RERA P01100010545 · ${rate}`,
     title: "Your parents paid the builder's way. You can Pay Your Way.",
-    sub: "3 BHK at SkyVue, near Tellapur. ₹7,399 per sq ft, no-cost EMI till 31 Dec.*",
+    sub: "3 BHK at SkyVue, near Tellapur. ₹7,399 per sq ft.*",
     size: "A room for everyone. Every home from 2,010 sq ft.",
   },
 } satisfies Record<string, HeroCopy> & Record<Version, HeroCopy>;
@@ -93,7 +93,7 @@ export const lp2 = {
   images: {
     amenities: {
       care: { img: "/lp/skyvue/fr/badminton.webp", caption: "Double-height badminton court" },
-      work: { img: "/lp/skyvue/fr/activity-room.webp", caption: "Activity room" },
+      work: { img: "/lp/skyvue/gen/pool-tall-720.webp", caption: "Rooftop pool" },
       family: { img: "/lp/skyvue/fr/party-hall.webp", caption: "Party hall" },
       gardens: { img: "/lp/skyvue/fr/miyawaki.webp", caption: "Miyawaki forest" },
     },
@@ -125,19 +125,19 @@ export const lp2 = {
   /** Replaces the shared Pay 5% lines on this page (fact rail, plan card, footer terms). */
   offer: {
     price: "₹7,399/sq ft",
-    priceNote: "· No-cost EMI till 31 Dec",
+    priceNote: "",
     rail: "Pay Your Way",
     plansHook: "Pay Your Way for this home.",
     plansBody: "Tell us how much you can pay and when: own funds, home loan or both. We quote a price for your schedule, in writing.",
-    plansWhen: "₹7,399 per sq ft. No-cost EMI on bookings till 31 Dec 2026.*",
+    plansWhen: "₹7,399 per sq ft.*",
     plansCta: "Get my Pay Your Way quote",
     terms:
-      "*Flexible payment schedule until the structure is complete, as set out in your written quote and registered sale agreement. The base price is ₹7,399 per sq ft. No-cost EMI applies to bookings made until 31 December 2026. Your rate and payment schedule are given in a written quote and in your registered sale agreement. The booking token is up to 10% of the price. GST, parking and other charges are extra.",
+      "*Flexible payment schedule until the structure is complete, as set out in your written quote and registered sale agreement. The base price is ₹7,399 per sq ft. Your rate and payment schedule are given in a written quote and in your registered sale agreement. The booking token is up to 10% of the price. GST, parking and other charges are extra.",
   },
   seo: {
     title: "3 BHK Flats for Sale in Tellapur | Vaishno SkyVue | ₹7,399 per sq ft",
     description:
-      "Pay Your Way at Vaishno SkyVue: tell us how and when you'd like to pay, and get a written quote. 3 BHK homes, 2,010 to 2,890 sq ft, near Tellapur. ₹7,399 per sq ft, no-cost EMI on bookings till 31 Dec 2026. TG RERA P01100010545.",
+      "Pay Your Way at Vaishno SkyVue: tell us how and when you'd like to pay, and get a written quote. 3 BHK homes, 2,010 to 2,890 sq ft, near Tellapur. ₹7,399 per sq ft. TG RERA P01100010545.",
   },
 };
 
@@ -153,7 +153,7 @@ export const valueStack = [
   { k: "What you get", v: "An exclusive 3 BHK", d: "2,010 to 2,890 sq ft, 10'4\" floor to floor, extended balconies. 2 towers, 36 floors, 3.76 acres." },
   { k: "What you decide", v: "Your payment schedule", d: "Not three plans to pick from. You propose how much and when; the quote follows your plan." },
   { k: "Why you can trust it", v: "TG RERA P01100010545", d: "Your rate and schedule are written into a registered sale agreement." },
-  { k: "The one price", v: "₹7,399 per sq ft*", d: "No-cost EMI on bookings till 31 Dec 2026." },
+  { k: "The one price", v: "₹7,399 per sq ft*", d: "Base price before GST, parking and other charges. Your written quote lists every charge." },
 ] as const;
 
 /** Sent after the form. */
@@ -169,10 +169,6 @@ export const lp2Faqs = [
   {
     q: "Is ₹7,399 the final price?",
     a: "It is the base price per sq ft, before GST, parking and other charges, which your written quote lists.",
-  },
-  {
-    q: "What is the no-cost EMI offer?",
-    a: "Bookings made until 31 December 2026 can use no-cost EMI. Your written quote shows the details.",
   },
   {
     q: "Can I pay faster or slower than construction?",

@@ -8,7 +8,7 @@ import "./proof.css";
 /* ───────────────────────── Construction progress (building proof) ───────────────────────── */
 
 /** Monthly site updates, oldest → newest: 14-second clips cut from Vaishno's drone progress videos. */
-const months = [
+export const months = [
   { id: "2026-06", short: "Jun", label: "June 2026", stage: "Foundation", line: "Raft shuttering completed for Block A; lift cores marked out." },
   { id: "2026-07", short: "Jul", label: "July 2026", stage: "Footings", line: "Block A footings completed; columns and retaining walls rising." },
   { id: "2026-08", short: "Aug", label: "August 2026", stage: "Columns", line: "Block A columns completed; B2 roof-slab shuttering 60% done." },
@@ -16,7 +16,7 @@ const months = [
 ] as const;
 
 /** Site photos, 27 Oct 2026. */
-const photos = [
+export const photos = [
   { src: "/progress/site-1.webp", cap: "Block A rising, aerial" },
   { src: "/progress/site-5.webp", cap: "Block A podium and tower crane" },
   { src: "/progress/site-3.webp", cap: "B1 slab completed, top-down" },
@@ -24,7 +24,7 @@ const photos = [
   { src: "/progress/site-2.webp", cap: "Clubhouse excavation" },
 ];
 
-function PlayIcon() {
+export function PlayIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
@@ -74,7 +74,7 @@ function MonthPlayer({ m }: { m: (typeof months)[number] }) {
 }
 
 /** Full-screen photo viewer: Esc closes, ←/→ step, focus returns to the thumbnail. */
-function PhotoViewer({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
+export function PhotoViewer({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     closeRef.current?.focus();
@@ -284,7 +284,7 @@ export function BangalorePortfolio({ tone = "dark" }: { tone?: "light" | "dark" 
 /* ───────────────────────── Project films (Bangalore drone film + Luxuria) ─────────────────────────
  * One player, two films, switched by a pair of tabs, so adding a film adds no scroll.
  * Both are muted with controls and load nothing until played (preload="none" + poster). */
-const films = [
+export const films = [
   {
     id: "bangalore",
     tab: "Bangalore projects",

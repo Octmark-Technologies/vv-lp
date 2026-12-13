@@ -98,7 +98,7 @@ export function OfferNudge() {
           <p className="sv-display mt-1 pr-6 text-[20px] font-light leading-snug text-[var(--sv-ink)]">
             Pay Your Way for your new home.
           </p>
-          <p className="mt-1 text-[13px] text-[var(--sv-muted)]">Tell us how you&apos;d like to pay and get a written quote. ₹7,399 per sq ft, no-cost EMI till 31 Dec.</p>
+          <p className="mt-1 text-[13px] text-[var(--sv-muted)]">Tell us how you&apos;d like to pay and get a written quote. ₹7,399 per sq ft.</p>
           <button
             type="button"
             className="sv-btn sv-btn-primary mt-4 w-full"

@@ -121,7 +121,7 @@ export function PlanTabs({ formAnchor }: { formAnchor: string }) {
           <div className="rounded-xl border-l-4 border-sv-orange bg-sv-orange/5 px-4 py-3.5">
             <p className="text-lg font-semibold text-[#004670]">Book this home with just 5%.</p>
             <p className="mt-1 text-sm leading-relaxed text-[#004670]/80">
-              {withStar("Then pay nothing more until your block's structure is complete.* No-cost EMI on bookings till 31 Dec 2026.* Your savings stay with you while your home goes up.")}
+              {withStar("Then pay nothing more until your block's structure is complete.* Your savings stay with you while your home goes up.")}
             </p>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-sv-orange">Only on bookings made by 31 Dec 2026.</p>
           </div>

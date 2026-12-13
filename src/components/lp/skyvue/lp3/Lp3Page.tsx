@@ -1,11 +1,12 @@
 import { lpPaths } from "@/data/lp-paths";
+import { Lp2Proof } from "../lp2/Lp2Proof";
 import { ReraBox } from "../ReraBox";
 import "../lp1/lp1.css";
 import "./lp3.css";
 import { faqs } from "@/data/skyvue-landing";
 import { lp3, lp3Faqs } from "@/data/skyvue-lp3";
 import { Amenities } from "../lp1/Amenities";
-import { Approvals, Builder, Compare, Enquire, Faq, Footer, Homes, Location, PaymentPlan, ProgressBlock, Visit } from "../lp1/Sections";
+import { Approvals, Compare, Faq, Footer, Homes, Location, PaymentPlan, Visit } from "../lp1/Sections";
 import { DesktopWhatsApp, FactRail, Header, ProgressPillar } from "../lp1/Chrome";
 import { EnquiryDrawer } from "../lp1/EnquiryDrawer";
 import { LpProvider } from "../lp1/PageConfig";
@@ -23,20 +24,19 @@ export function Lp3Page() {
         <Header />
         <ReraBox variant="page" />
         <main>
+          {/* Rhythm (14 Dec 2026): never two scroll scenes in a row; a still section sits between each. */}
           <Altitude />
           <ViewScene />
-          <PodiumBelow />
           <DownUp />
-          <RooftopAbove />
+          <PodiumBelow />
           <Homes />
-          <Amenities />
-          <ProgressBlock />
+          <RooftopAbove />
           <Location />
+          <Amenities />
           <Compare />
           <Approvals />
-          <Builder />
+          <Lp2Proof />
           <PaymentPlan />
-          <Enquire />
           <Faq items={[...lp3Faqs, ...faqs]} />
           <Visit />
         </main>
@@ -55,5 +55,5 @@ export const lp3Metadata = {
   description: lp3.seo.description,
   alternates: { canonical: lpPaths.lp3 },
   robots: { index: true, follow: true },
-  openGraph: { title: lp3.seo.title, description: lp3.seo.description, url: lpPaths.lp3, images: [{ url: "/lp/skyvue/fr/elevation.webp" }] },
+  openGraph: { title: lp3.seo.title, description: lp3.seo.description, url: lpPaths.lp3, images: [{ url: "/lp/skyvue/gen/sunset-highway-1200.webp" }] },
 };

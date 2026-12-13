@@ -1,118 +1,71 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { onScroll, animate } from "animejs";
 import { skyvue, trackRecord } from "@/data/skyvue-landing";
 import { altitudeLevels, contrast, lp3 } from "@/data/skyvue-lp3";
 import { HeroCopy, HeroText } from "../HeroCopy";
 import { OfferCountdown } from "../Countdown";
-import { motionOn, pinnedScroll, revealOnEnter, seg, useAnime } from "../lp1/anim";
+import { motionOn, pinnedScroll, revealOnEnter, useAnime } from "../lp1/anim";
 import { openEnquiry } from "../lp1/EnquiryDrawer";
 import { Copy } from "../lp1/FrameScenes";
 import { ScrollFrames } from "../ScrollFrames";
 import { Photo3D, type Photo3DPose } from "./Photo3D";
 
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /* ───────────────────────── 1 · Altitude (hero) ─────────────────────────
- * The camera tilts up the tower while a line climbs it: street → parking → car-free podium →
- * "70 ft · homes begin" → 36 storeys. The render is only framed and moved, never altered.
- * Desktop (≥1000 × 640): held on screen. Phones: the frame plays as it passes. Reduced motion: final frame. */
+ * Redesigned 14 Dec 2026: one still hero, no pinned scroll. Full-bleed daylight render behind the
+ * copy on desktop (a light wash keeps the text readable), the tall dusk render under the copy on
+ * phones. Only motion: a slow settle-in zoom (off for reduced motion). The climb is told as a
+ * 3-step strip (podium → 70 ft → 36 storeys) instead of a scroll scene. */
 export function Altitude() {
-  const ref = useRef<HTMLElement>(null);
-  const [level, setLevel] = useState(altitudeLevels.length - 1);
-  const last = useRef(-1);
-
-  useAnime(ref, (root) => {
-    const frame = root.querySelector<HTMLElement>("[data-alt-frame]")!;
-    const img = root.querySelector<HTMLElement>("[data-alt-img]")!;
-    const line = root.querySelector<HTMLElement>("[data-alt-line]")!;
-    const read = root.querySelector<HTMLElement>("[data-alt-read]")!;
-    const n = altitudeLevels.length;
-    const set = (k: number) => {
-      const e = inOut(k);
-      // camera: start on the base, finish on the crown (image is 140% of the frame's height)
-      img.style.transform = `translate3d(0, ${(-28.57 * (1 - e)).toFixed(2)}%, 0) scale(${(1.04 - 0.04 * e).toFixed(4)})`;
-      // the line climbs the tower in frame space: 86% → 14% from the top
-      line.style.top = `${(86 - 72 * e).toFixed(2)}%`;
-      const lv = Math.min(n - 1, Math.floor(k * n * 0.999));
-      if (lv !== last.current) {
-        last.current = lv;
-        setLevel(lv);
-      }
-      // storeys count once you are above the podium
-      const storeys = Math.max(0, Math.round(seg(k, 0.6, 1) * 36));
-      read.textContent = lv < 3 ? altitudeLevels[lv].v : lv === 3 && storeys < 2 ? "70 ft" : `Storey ${Math.max(1, storeys)} of 36`;
-    };
-    set(0);
-    const pinned = matchMedia("(min-width: 1000px) and (min-height: 640px)").matches;
-    if (pinned) {
-      root.classList.add("is-pinned");
-      pinnedScroll(root, (p) => set(seg(p, 0.04, 0.92)));
-    } else {
-      animate(
-        { t: 0 },
-        { t: [0, 1], ease: "linear", duration: 1000, autoplay: onScroll({ target: frame, enter: "bottom-=10% top", leave: "top+=10% top", sync: 0.25, onUpdate: (self) => set(self.progress) }) },
-      );
-    }
-  });
-
   const v = lp3.hero[lp3.defaultVersion];
-  const lv = altitudeLevels[level];
+  const climb = altitudeLevels.slice(2);
   return (
-    <section ref={ref} className="sv-pin sv-alt sv-sky" style={{ ["--pin" as string]: "160svh" }} aria-label="Vaishno SkyVue, 70 ft above">
-      <div className="sv-stage sv-alt-stage">
-        <div className="sv-wrap sv-alt-grid">
-          <div className="sv-alt-copy">
-            <Suspense fallback={<HeroText copy={v} tone="light" />}>
-              <HeroCopy copies={lp3.hero} fallback={lp3.defaultVersion} tone="light" />
-            </Suspense>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={() => openEnquiry("hero")} className="sv-btn sv-btn-primary">
-                {lp3.heroCta}
-              </button>
-              <a href="#view" className="sv-btn sv-btn-ghost text-[var(--sv-heading)]">
-                Show me the view
-              </a>
-            </div>
-            <OfferCountdown variant="hero" tone="light" className="sv-cd-start mt-7" />
-            <ul className="sv-trust mt-6" aria-label="Why buyers trust SkyVue">
-              <li>
-                <strong>TG RERA</strong> {skyvue.rera}
-              </li>
-              <li>
-                <strong>{trackRecord.projects}</strong> projects
-              </li>
-              <li>
-                Starting from <strong>{skyvue.priceFrom}</strong>
-              </li>
-            </ul>
+    <section className="sv-alt2" aria-label="Vaishno SkyVue, 70 ft above">
+      <picture className="sv-alt2-bg">
+        <source media="(max-width: 999px)" srcSet="/lp/skyvue/gen/tower-dusk-tall-720.webp 720w, /lp/skyvue/gen/tower-dusk-tall-1200.webp 1200w" sizes="100vw" />
+        <source srcSet="/lp/skyvue/gen/elevation-day-1200.webp 1200w, /lp/skyvue/gen/elevation-day-2400.webp 2400w" sizes="100vw" />
+        <img src="/lp/skyvue/gen/elevation-day-2400.webp" alt="Vaishno SkyVue's two towers rising above the trees in Tellapur. Artist's impression" fetchPriority="high" />
+      </picture>
+      <div className="sv-wrap sv-alt2-wrap">
+        <div className="sv-alt2-copy">
+          <Suspense fallback={<HeroText copy={v} tone="light" />}>
+            <HeroCopy copies={lp3.hero} fallback={lp3.defaultVersion} tone="light" />
+          </Suspense>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <button type="button" onClick={() => openEnquiry("hero")} className="sv-btn sv-btn-primary">
+              {lp3.heroCta}
+            </button>
+            <a href="#view" className="sv-btn sv-btn-ghost text-[var(--sv-heading)]">
+              Show me the view
+            </a>
           </div>
-
-          <figure className="sv-alt-frame" data-alt-frame>
-            <div className="sv-alt-cam">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-alt-img src="/lp/skyvue/fr/elevation.webp" alt="Vaishno SkyVue's two towers rising above the trees in Tellapur" fetchPriority="high" />
-            </div>
-            <span className="sv-alt-line" data-alt-line aria-hidden="true">
-              <span className="sv-alt-read sv-tnum" data-alt-read>
-                {lv.v}
-              </span>
-            </span>
-            <ol className="sv-alt-gauge" aria-label="On the way up">
-              {[...altitudeLevels].reverse().map((l) => {
-                const i = altitudeLevels.findIndex((x) => x.id === l.id);
-                return (
-                  <li key={l.id} className={i === level ? "is-on" : i < level ? "is-done" : ""}>
-                    <span className="sv-alt-k">{l.k}</span>
-                    <span className="sv-alt-d">{l.d}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          </figure>
+          <OfferCountdown variant="hero" tone="light" className="sv-cd-start mt-7" />
+          <ul className="sv-trust mt-6" aria-label="Why buyers trust SkyVue">
+            <li>
+              <strong>TG RERA</strong> {skyvue.rera}
+            </li>
+            <li>
+              <strong>{trackRecord.projects}</strong> projects
+            </li>
+            <li>
+              Starting from <strong>{skyvue.priceFrom}</strong>
+            </li>
+          </ul>
         </div>
+        <ol className="sv-alt2-climb" aria-label="On the way up">
+          {climb.map((l, i) => (
+            <li key={l.id}>
+              <span className="sv-alt2-n sv-tnum">{i + 1}</span>
+              <span>
+                <strong>{l.k}</strong>
+                <span className="sv-alt2-v sv-tnum">{l.v}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="sv-alt2-note">Artist&apos;s impression</p>
       </div>
     </section>
   );
@@ -207,7 +160,7 @@ export function PodiumBelow() {
         shot="podium-overhead"
         frames={88}
         mobileFrames={44}
-        heightClass="[html.motion_&]:h-[120vh] md:[html.motion_&]:h-[130vh]"
+        heightClass="[html.motion_&]:h-[100vh] md:[html.motion_&]:h-[110vh]"
         alt="Looking down on SkyVue's landscaped, car-free podium between the towers"
         focusX={0.5}
       >
@@ -224,7 +177,7 @@ export function RooftopAbove() {
         shot="rooftop"
         frames={86}
         mobileFrames={43}
-        heightClass="[html.motion_&]:h-[120vh] md:[html.motion_&]:h-[130vh]"
+        heightClass="[html.motion_&]:h-[100vh] md:[html.motion_&]:h-[110vh]"
         alt="The lit rooftop deck and pool at SkyVue at night"
         focusX={0.62}
       >

@@ -52,7 +52,7 @@ export function PayHero() {
               </div>
               <ul className="sv-trust sv-trust-dark mt-6" aria-label="Key facts">
                 <li>
-                  <strong>₹7,399</strong> per sq ft · No-cost EMI till 31 Dec
+                  <strong>₹7,399</strong> per sq ft
                   <Star />
                 </li>
                 <li>

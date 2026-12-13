@@ -1,4 +1,5 @@
 import { lpPaths } from "@/data/lp-paths";
+import { Lp2Proof } from "../lp2/Lp2Proof";
 import { ReraBox } from "../ReraBox";
 import "./lp1.css";
 import { lp1 } from "@/data/skyvue-lp1";
@@ -9,7 +10,7 @@ import { Neighbourhood } from "./Neighbourhood";
 import { BalconyFilm, ClubhouseFilm, HorizonFilm, PodiumFilm, TowersFilm } from "./FrameScenes";
 import { Amenities } from "./Amenities";
 import { LpProvider } from "./PageConfig";
-import { Approvals, Builder, Care, Compare, Enquire, Faq, Footer, Homes, Location, PaymentPlan, Visit, ProgressBlock } from "./Sections";
+import { Approvals, Care, Compare, Faq, Footer, Homes, Location, PaymentPlan, Visit } from "./Sections";
 import { DesktopWhatsApp, FactRail, Header, ProgressPillar } from "./Chrome";
 import { ScrollCue } from "../ScrollCue";
 import { EnquiryDrawer } from "./EnquiryDrawer";
@@ -43,10 +44,8 @@ export function Lp1Page() {
         <Care />
         <Location />
         <Approvals />
-        <ProgressBlock />
-        <Builder />
+        <Lp2Proof />
         <PaymentPlan />
-        <Enquire />
         <Faq />
         <Visit />
       </main>
@@ -70,6 +69,6 @@ export const lp1Metadata = {
     title: lp1.seo.title,
     description: lp1.seo.description,
     url: lpPaths.lp1,
-    images: [{ url: "/lp/skyvue/fr/elevation.webp" }],
+    images: [{ url: "/lp/skyvue/gen/elevation-day-1200.webp" }],
   },
 };

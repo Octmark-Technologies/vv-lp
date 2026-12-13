@@ -32,7 +32,7 @@ export const lp3 = {
   heroCta: "Send me floor plans & cost sheet",
   formTitle: "Get your floor plans & the view from your floor",
   formCta: "Send my floor plans & view",
-  images: { visit: "/lp/skyvue/fr/miyawaki.webp" },
+  images: { visit: "/lp/skyvue/gen/elevation-day-2400.webp" },
   seo: {
     title: "Vaishno SkyVue Tellapur | Homes Start 70 ft Above a Car-free Podium | RERA P01100010545",
     description:

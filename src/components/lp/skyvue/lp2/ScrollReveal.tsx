@@ -21,7 +21,7 @@ export function ScrollReveal() {
     const root = document.querySelector<HTMLElement>(".sv-night main");
     if (!root) return;
     const scope = createScope({ root }).add(() => {
-      const skip = (el: Element) => !!el.closest(".sv-story, .sv-amen");
+      const skip = (el: Element) => !!el.closest(".sv-story, .sv-amen, .sv-p2");
 
       // 1 · groups: headings unmask, the rest rises out of blur, staggered, synced to scroll
       root.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
@@ -55,6 +55,9 @@ export function ScrollReveal() {
       // 2 · pictures: framed window → full bleed, render settles inside
       root.querySelectorAll<HTMLImageElement>("section img, section video").forEach((media) => {
         if (skip(media)) return;
+        // Graphics placed in copy (the "Your Home, Your Payment Plan" badge) are not photos: never frame them,
+        // or the window clip lands on the hero copy / price card around them and crops the text.
+        if (media.closest(".sv-ppbadge, .sv-payhero-copy") || media.classList.contains("sv-ppbadge")) return;
         const frame = media.closest<HTMLElement>("span, figure, a") ?? media.parentElement;
         if (!frame || frame.dataset.svFramed) return;
         frame.dataset.svFramed = "1";

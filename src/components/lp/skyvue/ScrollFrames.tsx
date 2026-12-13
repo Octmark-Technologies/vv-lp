@@ -130,8 +130,13 @@ export function ScrollFrames({ shot, frames, mobileFrames, heightClass, alt, foc
     };
     const progress = () => {
       const r = root.getBoundingClientRect();
-      const range = root.offsetHeight - innerHeight;
-      return range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+      const range = Math.max(0, root.offsetHeight - innerHeight);
+      // Lead-in (13 Dec 2026): the film starts playing as the scene rises through the lower half of
+      // the screen, so short pins (100–110vh, less scroll) still play every frame. A scene at the very
+      // top of the page (a hero) has no lead-in, so it still opens on frame 0.
+      const lead = Math.min(innerHeight * 0.5, root.offsetTop);
+      const span = lead + range;
+      return span > 0 ? Math.min(1, Math.max(0, (lead - r.top) / span)) : 0;
     };
     const tick = (force = false) => {
       raf = 0;

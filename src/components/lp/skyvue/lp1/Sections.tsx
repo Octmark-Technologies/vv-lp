@@ -306,7 +306,7 @@ export function Homes() {
                 {withStar(
                   offer
                     ? offer.plansBody
-                    : "Then pay nothing more until your block's structure is complete.* No-cost EMI on bookings till 31 Dec 2026.* Your savings stay with you while your home goes up.",
+                    : "Then pay nothing more until your block's structure is complete.* Your savings stay with you while your home goes up.",
                 )}
               </p>
               <p className="sv-plan-offer-when">{offer ? withStar(offer.plansWhen) : "Only on bookings made by 31 Dec 2026."}</p>
@@ -482,19 +482,18 @@ export function PaymentPlan() {
   const steps = [
     { t: "Book with 5%", d: "Choose your home and book it with 5%." },
     { t: "Pay nothing more", d: "Until the structure of your block is complete." },
-    { t: "No-cost EMI", d: "On bookings till 31 Dec 2026, as per the payment schedule." },
     { t: "Possession", d: `Planned for ${skyvue.possession}.` },
   ];
   return (
     <section ref={ref} className="sv-section bg-[var(--sv-navy)] text-white" aria-labelledby="plan-title" id="payment-plan">
       <div className="sv-wrap" data-reveal-group>
-        <Head light id="plan-title" eyebrow={`Offer · bookings till ${skyvue.offer.validTill}`} title="Pay 5%. Then nothing more until your block's structure is complete.*" sub="No-cost EMI on bookings till 31 Dec 2026.* Ask for the full payment schedule for the size you like." />
+        <Head light id="plan-title" eyebrow={`Offer · bookings till ${skyvue.offer.validTill}`} title="Pay 5%. Then nothing more until your block's structure is complete.*" sub="Ask for the full payment schedule for the size you like." />
         <div data-plan className="relative mt-10">
-          <svg className="absolute left-0 right-0 top-[18px] hidden h-2 w-full md:block" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M 12 4 L 988 4" stroke="rgba(255,255,255, 0.18)" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
-            <path data-plan-path d="M 12 4 L 988 4" stroke="var(--sv-orange)" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
+          <svg className="absolute left-0 right-0 top-[18px] hidden h-2 w-full sm:block" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 12 4 L 686 4" stroke="rgba(255,255,255, 0.18)" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
+            <path data-plan-path d="M 12 4 L 686 4" stroke="var(--sv-orange)" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
           </svg>
-          <ol className="relative grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-4">
+          <ol className="relative grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-3">
             {steps.map((s, n) => (
               <li key={s.t} data-step className="md:pr-6">
                 <span className="sv-display sv-tnum grid h-10 w-10 place-items-center rounded-full bg-[var(--sv-orange)] text-lg font-light text-[var(--sv-on-orange)]">{n + 1}</span>
@@ -625,7 +624,7 @@ export function Visit() {
   useAnime(ref, revealOnEnter);
   return (
     <section ref={ref} id="visit" className="relative isolate overflow-hidden bg-[#142d47] py-20 text-white sm:py-28" aria-labelledby="visit-title">
-      <Image src={lp.images?.visit ?? "/lp/skyvue/fr/pool.webp"} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+      <Image src={lp.images?.visit ?? "/lp/skyvue/gen/gate-day-2400.webp"} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#142d47]/90 via-[#142d47]/60 to-transparent" />
       <div className="sv-wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center" data-reveal-group>
         <div className="min-w-0">

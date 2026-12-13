@@ -221,7 +221,7 @@ function PaymentPlan({ page }: { page: LandingPage }) {
             light
             eyebrow={`Offer · bookings till ${skyvue.offer.validTill}`}
             title={page.id === "lp2" ? "What 5% means for each home size." : "Pay 5%. Then stay hands-free until your tower's structure is complete."}
-            sub={page.id === "lp2" ? "Pay 5% to book, then stay hands-free until your tower's structure is complete. No-cost EMI on bookings till 31 Dec 2026." : "No-cost EMI on bookings till 31 Dec 2026. Ask for the full payment schedule for the size you like."}
+            sub={page.id === "lp2" ? "Pay 5% to book, then stay hands-free until your tower's structure is complete." : "Ask for the full payment schedule for the size you like."}
           />
           <div className="mt-8 flex flex-wrap gap-3">
             <CtaButton href={`#${HERO_FORM}`}>Get my payment schedule</CtaButton>

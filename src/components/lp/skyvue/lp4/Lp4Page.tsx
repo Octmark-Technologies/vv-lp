@@ -1,11 +1,12 @@
 import { lpPaths } from "@/data/lp-paths";
+import { Lp2Proof } from "../lp2/Lp2Proof";
 import { ReraBox } from "../ReraBox";
 import "../lp1/lp1.css";
 import "./lp4.css";
 import { faqs } from "@/data/skyvue-landing";
 import { lp4, lp4Faqs } from "@/data/skyvue-lp4";
 import { Amenities } from "../lp1/Amenities";
-import { Approvals, Compare, Enquire, Faq, Footer, Homes, Location, PaymentPlan, ProgressBlock, Visit } from "../lp1/Sections";
+import { Approvals, Compare, Faq, Footer, Homes, Location, PaymentPlan, Visit } from "../lp1/Sections";
 import { DesktopWhatsApp, FactRail, Header, ProgressPillar } from "../lp1/Chrome";
 import { EnquiryDrawer } from "../lp1/EnquiryDrawer";
 import { LpProvider } from "../lp1/PageConfig";
@@ -27,13 +28,12 @@ export function Lp4Page() {
           <Ledger />
           <BangaloreFilm />
           <Approvals />
-          <ProgressBlock />
+          <Lp2Proof />
           <Compare />
           <Homes />
           <PaymentPlan />
           <Amenities />
           <Location />
-          <Enquire />
           <Faq items={[...lp4Faqs, ...faqs.filter((f) => !/Who is Vaishno/i.test(f.q))]} />
           <Visit />
         </main>
